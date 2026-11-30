@@ -604,6 +604,150 @@ body{font-variant-numeric:lining-nums}
  .quick label{padding:14px 18px}
 }
 @media (prefers-reduced-motion:reduce){.tex::after{opacity:.06}}
+
+/* ===== Round 3 ===== */
+/* language switch: a filled segmented control, visible on every screen size */
+.lang{gap:0;padding:3px;border:1px solid rgba(217,196,160,.5);border-radius:999px}
+.lang>span{display:none}
+.lang .globe{width:15px;height:15px;margin:0 7px 0 9px;opacity:.8;flex:none}
+.lang button{min-width:44px;min-height:36px;padding:0 10px 0 12px;border-radius:999px;opacity:.85;letter-spacing:.14em;transition:opacity .3s,background .4s var(--ease),color .4s var(--ease)}
+.lang button[aria-pressed="true"]{background:var(--champagne);color:var(--ink);opacity:1}
+.lang button[aria-pressed="true"]::after{display:none}
+.legal .lang{border:0;padding:0;border-radius:0}
+.legal .lang>span{display:inline;opacity:.5}
+.legal .lang button{min-width:0;min-height:32px;padding:0 8px;letter-spacing:0;font-size:12.5px;opacity:1}
+.legal .lang button[aria-pressed="true"]{background:none;color:var(--champagne)}
+.lang-hint{position:fixed;top:108px;right:var(--pad);z-index:65;display:flex;align-items:center;gap:14px;max-width:calc(100% - 2*var(--pad));background:var(--ivory);color:var(--ink);border:1px solid var(--line-l);padding:10px 8px 10px 18px;font-size:14px;line-height:1.35;box-shadow:0 16px 40px rgba(14,11,10,.28)}
+.lang-hint .go{background:var(--ink);color:var(--ivory);border:0;min-height:40px;padding:0 16px;font:400 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.lang-hint .x{background:none;border:0;min-width:36px;min-height:36px;font-size:18px;line-height:1;cursor:pointer;color:var(--stone)}
+@media (max-width:640px){
+ .hdr .lang{display:inline-flex}.hdr .lang .globe{display:none}
+ .hdr-r{gap:12px}
+ .hdr .lang button{min-width:40px;padding:0 8px 0 10px}
+ .lang-hint{top:76px;left:0;right:0;max-width:none;border-width:0 0 1px;font-size:13px;padding:8px 6px 8px var(--pad);justify-content:space-between;gap:8px}
+}
+@media (max-width:360px){.burger b{display:none}}
+.pill{white-space:nowrap}
+.hdr nav a{white-space:nowrap}
+@media (max-width:1339px){.hdr nav{display:none}}
+
+/* menu: eight entries have to fit one screen */
+.menu ol a{font-size:clamp(38px,min(5.4vw,6.1vh),78px)}
+.menu.open ol li:nth-child(7){transition-delay:.36s}.menu.open ol li:nth-child(8){transition-delay:.42s}
+
+/* 03 venue: what each hall is best for */
+.halls div{flex-wrap:wrap}
+.halls small{flex:0 0 100%;margin-top:8px;font-size:14.5px;line-height:1.5;color:#BFB2A2}
+.halls small b{font:400 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--champagne);margin-right:10px}
+
+/* 05 inspiration gallery */
+#inspirasjon.tex{--g1:10% 12%;--g1s:46% 34%;--g1a:.16;--g2:94% 46%;--g2s:40% 32%;--g2a:.06;--g3:38% 92%;--g3s:55% 24%;--g3a:.09}
+.insp-f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(28px,3.2vw,48px)}
+.insp-f button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid rgba(29,23,21,.22);background:transparent;color:var(--text);font:400 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s}
+.insp-f button small{font:400 11px/1 var(--sans);letter-spacing:.04em;color:var(--gold-text)}
+.insp-f button:hover{border-color:var(--text)}
+.insp-f button[aria-pressed="true"]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.insp-f button[aria-pressed="true"] small{color:var(--champagne)}
+.insp-g{columns:3;column-gap:clamp(16px,2vw,30px)}
+.insp-i{break-inside:avoid;position:relative;margin:0 0 clamp(26px,2.6vw,40px);display:grid;gap:14px}
+.insp-i .ph{aspect-ratio:var(--ar,4/5)}
+.insp-i .ph img{transition:transform 1.6s var(--ease),filter 1s}
+.insp-i:hover .ph img{transform:scale(1.04);filter:saturate(.95) contrast(1.04)}
+.insp-i.sel .ph{outline:2px solid var(--gold-deep);outline-offset:3px}
+.insp-i figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line-l)}
+.insp-i figcaption b{font:400 21px/1.15 var(--serif)}
+.insp-i figcaption span{font:400 10.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);text-align:right}
+.insp-pick{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,241,232,.75);background:rgba(14,11,10,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ivory);cursor:pointer;display:grid;place-items:center;transition:background .4s var(--ease),color .4s,border-color .4s,transform .4s var(--ease)}
+.insp-pick:hover{transform:scale(1.08)}
+.insp-pick i{position:relative;width:14px;height:14px}
+.insp-pick i::before,.insp-pick i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:currentColor;transition:transform .4s var(--ease),width .4s var(--ease)}
+.insp-pick i::after{transform:rotate(90deg)}
+.insp-pick[aria-pressed="true"]{background:var(--champagne);border-color:var(--champagne);color:var(--ink)}
+.insp-pick[aria-pressed="true"] i::before{left:-1px;right:auto;width:7px;top:9px;transform:rotate(45deg)}
+.insp-pick[aria-pressed="true"] i::after{left:3px;right:auto;width:13px;top:7px;transform:rotate(-50deg)}
+.insp-g.sw .insp-i{animation:inspIn .7s var(--ease) both}
+@keyframes inspIn{from{opacity:0;transform:translateY(18px)}}
+.insp-bar{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:18px 24px;background:var(--ink);color:var(--ivory)}
+.insp-bar span{font:300 24px/1.1 var(--serif)}
+.insp-bar .link{color:var(--ivory)}
+.insp-sel{display:grid;gap:12px}
+@media (max-width:900px){.insp-g{columns:2}}
+@media (max-width:640px){
+ .insp-f{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--pad)) 28px;padding:0 var(--pad) 4px;scrollbar-width:none}
+ .insp-f::-webkit-scrollbar{display:none}
+ .insp-f button{flex:none;padding:0 16px}
+ .insp-g{column-gap:12px}
+ .insp-i{gap:10px;margin-bottom:22px}
+ .insp-i figcaption{flex-direction:column;gap:4px;padding-bottom:10px}
+ .insp-i figcaption b{font-size:18px}
+ .insp-i figcaption span{text-align:left}
+ .insp-pick{top:8px;right:8px}
+ .insp-bar{padding:16px 18px}
+}
+
+/* 06 packages: comparison table */
+.cmp{margin-top:clamp(84px,9vw,132px)}
+.cmp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 32px;margin-bottom:clamp(20px,2.4vw,32px)}
+.cmp-h h3{font-size:clamp(30px,2.8vw,44px);font-weight:300}
+.cmp-h p{margin:0;font-size:14.5px;color:var(--stone)}
+.cmp-t{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.4}
+.cmp-t th,.cmp-t td{padding:17px 18px;border-bottom:1px solid var(--line-l);text-align:center;vertical-align:middle;font-weight:300}
+.cmp-t thead th{font:400 clamp(22px,2vw,28px)/1 var(--serif);padding-top:22px;padding-bottom:20px;border-bottom:1px solid rgba(29,23,21,.5)}
+.cmp-t thead td{border-bottom:1px solid rgba(29,23,21,.5)}
+.cmp-t tbody th,.cmp-t tfoot th{text-align:left;padding-left:0;width:38%}
+.cmp-t .f{background:rgba(184,149,90,.11)}
+.cmp-t thead .f{box-shadow:inset 0 2px 0 var(--gold-deep)}
+.cmp-t tfoot th,.cmp-t tfoot td{border-bottom:0;padding-top:22px}
+.cmp-t tfoot td{font:300 clamp(22px,2vw,28px)/1 var(--serif)}
+.cmp-t tfoot th{font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.cmp-t .y{display:inline-block;width:15px;height:8px;border-left:1.5px solid var(--wine);border-bottom:1.5px solid var(--wine);transform:translateY(-3px) rotate(-45deg)}
+.cmp-t .n{display:inline-block;width:14px;height:1px;background:rgba(29,23,21,.32);vertical-align:middle}
+@media (max-width:640px){
+ .cmp-t,.cmp-t thead,.cmp-t tbody,.cmp-t tfoot{display:block}
+ .cmp-t tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cmp-t thead td{display:none}
+ .cmp-t thead{position:sticky;top:76px;z-index:2;background:var(--ivory)}
+ .cmp-t thead th{font-size:20px;padding:16px 4px 14px}
+ .cmp-t thead .f{background:#EFE5D3}
+ .cmp-t tbody th,.cmp-t tfoot th{grid-column:1/-1;width:auto;border-bottom:0;padding:16px 0 2px;font-size:15px}
+ .cmp-t td{padding:10px 4px 16px;font-size:14px}
+ .cmp-t tfoot td{font-size:19px;border-bottom:1px solid var(--line-l)}
+}
+
+/* 07 about us + film from a real celebration */
+.about{background:radial-gradient(70% 55% at 88% 0%,rgba(107,30,40,.5),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(184,149,90,.09),transparent 70%),linear-gradient(180deg,#190B0D 0%,#2B0F14 50%,#190B0D 100%);overflow:clip}
+.about .wrap{position:relative;z-index:2}
+.about .sec-h p{color:#CFC3B4}
+.about-g{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.film{grid-column:1/span 7;margin:0}
+.film-v{position:relative}
+.film .ph{aspect-ratio:16/9}
+.film .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-play{position:absolute;left:50%;top:50%;z-index:2;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:1px solid rgba(246,241,232,.8);background:rgba(14,11,10,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center}
+.film-play::after{content:"";margin-left:5px;border-left:16px solid var(--ivory);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.film .tag{z-index:2;top:18px;right:18px;background:rgba(14,11,10,.55)}
+.js .film .film-play,.js .film .tag{opacity:0;transition:opacity .9s var(--ease) .5s}
+.js .film.in .film-play,.js .film.in .tag{opacity:1}
+.film figcaption{margin-top:16px;font-size:13.5px;line-height:1.5;color:#BFB2A2}
+.story{grid-column:9/span 4;list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.story li{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line-d)}
+.story li>b{font:300 26px/1 var(--serif);color:var(--champagne)}
+.story strong{display:block;font:400 22px/1.15 var(--serif);color:var(--ivory);margin-bottom:6px}
+.story span{display:block;font-size:15px;line-height:1.55;color:#CFC3B4}
+@media (max-width:900px){.film,.story{grid-column:1/-1}.story{margin-top:12px}}
+@media (max-width:640px){.film-play{width:68px;height:68px;margin:-34px 0 0 -34px}.film .tag{top:12px;right:12px}.story li{grid-template-columns:64px 1fr;gap:14px;padding:18px 0}}
+@media (prefers-reduced-motion:reduce){.js .film .film-play,.js .film .tag{opacity:1}}
+
+/* 08 reviews now follow a dark section */
+.rev.tex{--fe-t:rgba(58,15,20,.06);--fe-h:200px}
+
+/* 10 FAQ: grouped, with the heading staying in view */
+.faq-l{border-top:0}
+.faq-c{margin:0;padding:48px 0 18px;border-bottom:1px solid var(--line-l);font:400 11.5px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-text)}
+.faq-c:first-child{padding-top:6px}
+.faq .link{margin-top:32px}
+@media (min-width:901px){.faq-g>div:first-child{position:sticky;top:120px;align-self:start}}
+@media (max-width:640px){.faq-c{padding-top:36px}}
 </style>
 </head>
 <body>
@@ -619,7 +763,7 @@ body{font-variant-numeric:lining-nums}
    <a href="#arrangementer" data-en="Events">Arrangementer</a><a href="#lokalet" data-en="The venue">Lokalet</a><a href="#galleri" data-en="Stages">Scener</a><a href="#pakker" data-en="Packages">Pakker</a><a href="#kontakt" data-en="Contact">Kontakt</a>
   </nav>
   <div class="hdr-r">
-   <div class="lang" role="group" aria-label="Språk / Language"><button type="button" data-lang="nb" aria-pressed="true" lang="nb">NO</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+   <div class="lang" role="group" aria-label="Språk / Language"><svg class="globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2.2 2 2.2 11 0 13M8 1.5c-2.2 2-2.2 11 0 13"/></svg><button type="button" data-lang="nb" aria-pressed="true" lang="nb">NO</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
    <a class="pill" href="#booking" data-en="Check availability">Sjekk ledig dato</a>
    <button class="burger" type="button" aria-expanded="false" aria-controls="meny" data-act="menu"><span><i></i><i></i></span><b data-en="Menu" style="font-weight:400">Meny</b></button>
   </div>
@@ -632,9 +776,11 @@ body{font-variant-numeric:lining-nums}
    <li><a href="#arrangementer" data-img="0" data-en="<small>01</small>Events"><small>01</small>Arrangementer</a></li>
    <li><a href="#lokalet" data-img="1" data-en="<small>02</small>The venue"><small>02</small>Lokalet</a></li>
    <li><a href="#galleri" data-img="2" data-en="<small>03</small>Stage concepts"><small>03</small>Scene&shy;konsepter</a></li>
-   <li><a href="#pakker" data-img="3" data-en="<small>04</small>Packages"><small>04</small>Pakker</a></li>
-   <li><a href="#booking" data-img="4" data-en="<small>05</small><span>Book <em>a date</em></span>"><small>05</small><span>Book <em>en dato</em></span></a></li>
-   <li><a href="#kontakt" data-img="5" data-en="<small>06</small>Contact"><small>06</small>Kontakt</a></li>
+   <li><a href="#inspirasjon" data-img="3" data-en="<small>04</small>Inspiration"><small>04</small>Inspirasjon</a></li>
+   <li><a href="#pakker" data-img="4" data-en="<small>05</small>Packages"><small>05</small>Pakker</a></li>
+   <li><a href="#om-oss" data-img="5" data-en="<small>06</small>About us"><small>06</small>Om oss</a></li>
+   <li><a href="#booking" data-img="6" data-en="<small>07</small><span>Book <em>a date</em></span>"><small>07</small><span>Book <em>en dato</em></span></a></li>
+   <li><a href="#kontakt" data-img="7" data-en="<small>08</small>Contact"><small>08</small>Kontakt</a></li>
   </ol>
   <div class="menu-foot">
    <span>Økernveien 145, 0580 Oslo</span>
@@ -645,7 +791,7 @@ body{font-variant-numeric:lining-nums}
   </div>
  </div>
  <div class="menu-r" aria-hidden="true">
-  <img src="assets/white-florals.jpg" alt="" class="on" loading="lazy"><img src="assets/hall-chandeliers.jpg" alt="" loading="lazy"><img src="assets/gold-dining-hall.jpg" alt="" loading="lazy"><img src="assets/candles-gold.jpg" alt="" loading="lazy"><img src="assets/crystal-chandeliers.jpg" alt="" loading="lazy"><img src="assets/dinner-guests.jpg" alt="" loading="lazy">
+  <img src="assets/white-florals.jpg" alt="" class="on" loading="lazy"><img src="assets/hall-chandeliers.jpg" alt="" loading="lazy"><img src="assets/gold-dining-hall.jpg" alt="" loading="lazy"><img src="assets/garland-lights.jpg" alt="" loading="lazy"><img src="assets/candles-gold.jpg" alt="" loading="lazy"><img src="assets/ballroom-tables.jpg" alt="" loading="lazy"><img src="assets/crystal-chandeliers.jpg" alt="" loading="lazy"><img src="assets/dinner-guests.jpg" alt="" loading="lazy">
  </div>
  <button class="burger menu-x" type="button" data-act="menu" aria-label="Lukk meny" data-en-aria-label="Close menu"><span><i></i><i></i></span><b data-en="Close" style="font-weight:400">Lukk</b></button>
 </div>
@@ -723,9 +869,9 @@ body{font-variant-numeric:lining-nums}
    <h2 class="rv-line" id="lok-h" data-en="Three halls. <em>Room for 1,300.</em>">Tre saler. <em>Plass til 1 300.</em></h2>
    <p class="lead rv" data-en="Three halls of different sizes give you the right room for everything from intimate dinners to large weddings and concerts – with stage, lighting and decor set up the way you want.">Tre saler i ulike størrelser gir riktig rom for alt fra intime middager til store bryllup og konserter – med scene, lys og dekor satt opp etter ditt ønske.</p>
    <div class="halls rv" style="--d:.1s">
-    <div><span data-en="Hall 1 – [name]">Sal 1 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong></div>
-    <div><span data-en="Hall 2 – [name]">Sal 2 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong></div>
-    <div><span data-en="Hall 3 – [name]">Sal 3 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong></div>
+    <div><span data-en="Hall 1 – [name]">Sal 1 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong><small data-en="<b>Best for</b>[e.g. large weddings and concerts]"><b>Passer best til</b>[f.eks. store bryllup og konserter]</small></div>
+    <div><span data-en="Hall 2 – [name]">Sal 2 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong><small data-en="<b>Best for</b>[e.g. mehndi, sangeet and corporate events]"><b>Passer best til</b>[f.eks. mehndi, sangeet og firmafester]</small></div>
+    <div><span data-en="Hall 3 – [name]">Sal 3 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong><small data-en="<b>Best for</b>[e.g. birthdays and smaller parties]"><b>Passer best til</b>[f.eks. bursdager og mindre selskaper]</small></div>
     <div><span data-en="All three halls together">Alle tre saler samlet</span><strong data-en="1,300 guests">1 300 gjester</strong></div>
    </div>
    <a class="link rv" href="#booking" data-en="Book a viewing of the venue <i></i>">Book en visning av lokalet <i></i></a>
@@ -752,10 +898,37 @@ body{font-variant-numeric:lining-nums}
  </div>
 </section>
 
-<section class="sec tex fe-top" id="pakker" aria-labelledby="pk-h">
+<section class="sec tex fe-top" id="inspirasjon" aria-labelledby="insp-h">
  <div class="wrap">
   <div class="sec-h">
-   <span class="eyebrow rv" data-en="05 — Packages">05 — Pakker</span>
+   <span class="eyebrow rv" data-en="05 — Inspiration">05 — Inspirasjon</span>
+   <h2 class="rv-line" id="insp-h" data-en="Find the style <em>that is yours.</em>">Finn stilen <em>som er deres.</em></h2>
+   <p class="muted rv" style="--d:.15s" data-en="Set-ups and decor from earlier celebrations. Filter by occasion and pick the ones you like – we will bring them into your quote.">Oppsett og dekor fra tidligere feiringer. Filtrer på anledning og velg dem dere liker – så tar vi dem med i tilbudet.</p>
+  </div>
+  <div class="insp-f rv" role="group" aria-label="Filtrer på anledning" data-en-aria-label="Filter by occasion"><button type="button" data-act="inspFilter" data-f="alle" aria-pressed="true"><span data-en="All">Alle</span><small data-n></small></button><button type="button" data-act="inspFilter" data-f="bryllup" aria-pressed="false"><span data-en="Weddings">Bryllup</span><small data-n></small></button><button type="button" data-act="inspFilter" data-f="mehndi" aria-pressed="false"><span data-en="Mehndi and sangeet">Mehndi og sangeet</span><small data-n></small></button><button type="button" data-act="inspFilter" data-f="firma" aria-pressed="false"><span data-en="Corporate events">Firmafest</span><small data-n></small></button><button type="button" data-act="inspFilter" data-f="konsert" aria-pressed="false"><span data-en="Concerts and culture">Konsert og kultur</span><small data-n></small></button><button type="button" data-act="inspFilter" data-f="privat" aria-pressed="false"><span data-en="Private parties">Privat selskap</span><small data-n></small></button></div>
+  <p class="sr" aria-live="polite" data-insp-status></p>
+  <div class="insp-g">
+   <figure class="insp-i rv" data-id="roser" data-tags="bryllup" style="--ar:4/5;--d:0.00s"><div class="ph"><img src="assets/white-florals.jpg" alt="Langbord med hvite roser og krystallstaker" data-en-alt="Long table with white roses and crystal candlesticks" loading="lazy"></div><figcaption><b data-en="White roses and crystal">Hvite roser og krystall</b><span data-en="Wedding">Bryllup</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="roser" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="marigold" data-tags="mehndi" style="--ar:4/3;--d:0.08s"><div class="ph"><img src="assets/garland-lights.jpg" alt="Blomsterkranser og lysslynger over en mehndi-scene" data-en-alt="Marigold garlands and string lights above a mehndi stage" loading="lazy"></div><figcaption><b data-en="Marigold and string lights">Marigold og lysslynger</b><span data-en="Mehndi">Mehndi</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="marigold" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="gull" data-tags="bryllup firma" style="--ar:1/1;--d:0.16s"><div class="ph"><img src="assets/gold-dining-hall.jpg" alt="Langbord under gylne lysekroner" data-en-alt="Long table beneath golden chandeliers" loading="lazy"></div><figcaption><b data-en="Gold and velvet">Gull og fløyel</b><span data-en="Wedding · Corporate">Bryllup · Firmafest</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="gull" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="dhol" data-tags="mehndi konsert" style="--ar:4/5;--d:0.00s"><div class="ph"><img src="assets/dhol-drummer.jpg" alt="Musiker som spiller dhol" data-en-alt="Musician playing the dhol" loading="lazy" style="object-position:50% 20%"></div><figcaption><b data-en="Dhol and grand entrance">Dhol og innmarsj</b><span data-en="Mehndi · Concert">Mehndi · Konsert</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="dhol" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="langbord" data-tags="firma privat" style="--ar:3/2;--d:0.08s"><div class="ph"><img src="assets/dinner-guests.jpg" alt="Gjester ved langbord under lysslynger" data-en-alt="Guests at long tables beneath string lights" loading="lazy"></div><figcaption><b data-en="Long tables under string lights">Langbord under lysslynger</b><span data-en="Corporate · Private party">Firmafest · Privat selskap</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="langbord" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="kandelabre" data-tags="bryllup privat" style="--ar:4/5;--d:0.16s"><div class="ph"><img src="assets/candles-gold.jpg" alt="Gylne kandelabre med levende lys" data-en-alt="Golden candelabra with lit candles" loading="lazy"></div><figcaption><b data-en="Candelabra and candlelight">Kandelabre og levende lys</b><span data-en="Wedding · Private party">Bryllup · Privat selskap</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="kandelabre" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="marine" data-tags="firma konsert" style="--ar:3/2;--d:0.00s"><div class="ph"><img src="assets/ballroom-tables.jpg" alt="Stor sal med runde bord dekket i marineblått" data-en-alt="Large hall with round tables dressed in navy" loading="lazy"></div><figcaption><b data-en="Navy and brass">Marineblått og messing</b><span data-en="Corporate · Concert">Firmafest · Konsert</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="marine" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="krystall" data-tags="bryllup" style="--ar:4/5;--d:0.08s"><div class="ph"><img src="assets/crystal-chandeliers.jpg" alt="To krystallkroner over en blomsterscene" data-en-alt="Two crystal chandeliers above a floral stage" loading="lazy"></div><figcaption><b data-en="Floral stage with crystal">Blomsterscene med krystall</b><span data-en="Wedding">Bryllup</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="krystall" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="thali" data-tags="privat mehndi" style="--ar:1/1;--d:0.16s"><div class="ph"><img src="assets/thali-food.jpg" alt="Indiske retter servert i messingboller" data-en-alt="Indian dishes served in brass bowls" loading="lazy"></div><figcaption><b data-en="Thali in brass">Thali i messing</b><span data-en="Private party · Mehndi">Privat selskap · Mehndi</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="thali" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="mandap" data-tags="bryllup" style="--ar:4/5;--d:0.00s"><div class="ph"><img src="assets/hero-ceremony.jpg" alt="Mandap med hvite orkideer, røde roser og gylne søyler" data-en-alt="Mandap with white orchids, red roses and golden pillars" loading="lazy" style="object-position:50% 78%"></div><figcaption><b data-en="Mandap with orchids">Mandap med orkideer</b><span data-en="Wedding">Bryllup</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="mandap" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+   <figure class="insp-i rv" data-id="fresko" data-tags="konsert firma" style="--ar:3/2;--d:0.08s"><div class="ph"><img src="assets/hall-chandeliers.jpg" alt="Sal med freskomalt tak og store lysekroner" data-en-alt="Hall with a frescoed ceiling and large chandeliers" loading="lazy"></div><figcaption><b data-en="Frescoed ceiling and chandeliers">Freskotak og lysekroner</b><span data-en="Concert · Corporate">Konsert · Firmafest</span></figcaption><button type="button" class="insp-pick" data-act="insp" data-id="fresko" aria-pressed="false"><i aria-hidden="true"></i></button></figure>
+  </div>
+  <div class="insp-bar" data-if="hasInsp" hidden><span data-bind="inspCount"></span><a class="link" href="#booking" data-en="Take them into your request <i></i>">Ta dem med i forespørselen <i></i></a></div>
+  <p class="note" data-en="Illustrative photos. They will be replaced with photos from Get2Gether’s own events.">Illustrasjonsbilder. De byttes med bilder fra Get2Gethers egne arrangementer.</p>
+ </div>
+</section>
+
+<section class="sec tex fe-bot" id="pakker" aria-labelledby="pk-h">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="eyebrow rv" data-en="06 — Packages">06 — Pakker</span>
    <h2 class="rv-line" id="pk-h" data-en="From empty venue <em>to finished party.</em>">Fra tomt lokale <em>til ferdig fest.</em></h2>
    <p class="muted rv" style="--d:.15s" data-en="Choose how much you want to do yourselves – and how much we should take care of.">Velg selv hvor mye dere vil gjøre – og hvor mye vi skal ta oss av.</p>
   </div>
@@ -764,13 +937,60 @@ body{font-variant-numeric:lining-nums}
    <div class="feat rv" style="--d:.1s"><span class="tag" data-en="Most popular">Mest valgt</span><h3 data-en="Complete">Komplett</h3><p class="muted" style="margin:0" data-en="The venue fully decorated, with stage, sound and lighting.">Lokalet ferdig dekorert, med scene, lyd og lys.</p><div class="price" data-en="<small>From</small>NOK [price]"><small>Fra</small>kr [pris]</div><ul><li data-en="Everything in Venue">Alt i Lokale</li><li data-en="A stage concept of your choice">Scenekonsept etter eget valg</li><li data-en="Sound and lighting">Lyd og lys</li><li data-en="[More included]">[Mer inkludert]</li></ul><a class="btn light" href="#booking" data-pkg="Komplett" data-en="Choose Complete">Velg Komplett</a></div>
    <div class="rv" style="--d:.2s"><h3 data-en="Signature">Signatur</h3><p class="muted" style="margin:0" data-en="We plan and run the whole day.">Vi planlegger og gjennomfører hele dagen.</p><div class="price" data-en="<small>From</small>NOK [price]"><small>Fra</small>kr [pris]</div><ul><li data-en="Everything in Complete">Alt i Komplett</li><li data-en="Bespoke stage and flowers">Skreddersydd scene og blomster</li><li data-en="Catering and staff">Servering og personale</li><li data-en="A dedicated coordinator">Egen koordinator</li></ul><a class="btn" href="#booking" data-pkg="Signatur" data-en="Choose Signature">Velg Signatur</a></div>
   </div>
+  <div class="cmp rv">
+   <div class="cmp-h"><h3 id="cmp-h" data-en="Compare the packages">Sammenlign pakkene</h3><p data-en="What is included in each package, side by side.">Hva som er med i hver pakke, side om side.</p></div>
+   <table class="cmp-t" aria-labelledby="cmp-h">
+    <thead><tr><td></td><th scope="col" data-en="Venue">Lokale</th><th scope="col" class="f" data-en="Complete">Komplett</th><th scope="col" data-en="Signature">Signatur</th></tr></thead>
+    <tbody>
+    <tr><th scope="row" data-en="Any hall – or all three">Valgfri sal – eller alle tre</th><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td><td class="f"><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td></tr>
+    <tr><th scope="row" data-en="Tables and chairs">Bord og stoler</th><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td><td class="f"><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td></tr>
+    <tr><th scope="row" data-en="Access to the venue">Tilgang til lokalet</th><td data-en="[time]–[time]">[kl.]–[kl.]</td><td class="f" data-en="[time]–[time]">[kl.]–[kl.]</td><td data-en="[time]–[time]">[kl.]–[kl.]</td></tr>
+    <tr><th scope="row" data-en="Stage concept">Scenekonsept</th><td><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td class="f" data-en="Your choice">Etter eget valg</td><td data-en="Bespoke">Skreddersydd</td></tr>
+    <tr><th scope="row" data-en="Sound and lighting">Lyd og lys</th><td><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td class="f"><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td></tr>
+    <tr><th scope="row" data-en="Venue fully decorated">Ferdig dekorert lokale</th><td><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td class="f"><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td></tr>
+    <tr><th scope="row" data-en="Flowers">Blomster</th><td><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td class="f" data-en="[to confirm]">[avklares]</td><td data-en="Bespoke">Skreddersydd</td></tr>
+    <tr><th scope="row" data-en="Catering and staff">Servering og personale</th><td><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td class="f"><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td></tr>
+    <tr><th scope="row" data-en="A dedicated coordinator">Egen koordinator</th><td><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td class="f"><i class="n" aria-hidden="true"></i><span class="sr" data-en="Not included">Ikke inkludert</span></td><td><i class="y" aria-hidden="true"></i><span class="sr" data-en="Included">Inkludert</span></td></tr>
+    <tr><th scope="row" data-en="[More – e.g. clean-up, cloakroom, technician]">[Mer – f.eks. rydding, garderobe, tekniker]</th><td>[ ]</td><td class="f">[ ]</td><td>[ ]</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row" data-en="Price from">Pris fra</th><td data-en="NOK [price]">kr [pris]</td><td class="f" data-en="NOK [price]">kr [pris]</td><td data-en="NOK [price]">kr [pris]</td></tr></tfoot>
+   </table>
+  </div>
   <p class="note" data-en="Contents and prices are proposals and will be confirmed by Get2Gether. All prices include VAT.">Innhold og priser er forslag og bekreftes av Get2Gether. Alle priser inkluderer mva.</p>
  </div>
 </section>
 
-<section class="sec rev tex fe-bot" aria-labelledby="rev-h">
+<section class="sec about dark" id="om-oss" aria-labelledby="om-h">
  <div class="wrap">
-  <span class="eyebrow rv" data-en="06 — What guests remember">06 — Det gjestene husker</span>
+  <div class="sec-h">
+   <span class="eyebrow rv" data-en="07 — About us">07 — Om oss</span>
+   <h2 class="rv-line" id="om-h" data-en="The people behind <em>the celebration.</em>">Folkene bak <em>festen.</em></h2>
+   <p class="rv" style="--d:.15s" data-en="Get2Gether opened at Økern in the summer of 2026. [Two or three sentences about who is behind it, and why you built a venue of this size.]">Get2Gether åpnet på Økern sommeren 2026. [To–tre setninger om hvem som står bak, og hvorfor dere bygget et lokale i denne størrelsen.]</p>
+  </div>
+  <div class="about-g">
+   <figure class="film rv-img">
+    <div class="film-v">
+     <div class="ph">
+      <!-- Videoplass (ekte festvideo): <video controls playsinline preload="none" poster="assets/party-poster.jpg"><source src="assets/party.mp4" type="video/mp4"></video> -->
+      <img src="assets/dinner-guests.jpg" alt="Gjester ved langbord under lysslynger" data-en-alt="Guests at long tables beneath string lights" loading="lazy">
+     </div>
+     <span class="film-play" aria-hidden="true"></span>
+     <span class="tag" data-en="Film to come">Film kommer</span>
+    </div>
+    <figcaption data-en="Space for a film from a real celebration at Get2Gether. Illustrative photo until the recording is ready.">Plass til film fra en ekte feiring hos Get2Gether. Illustrasjonsfoto til opptaket er klart.</figcaption>
+   </figure>
+   <ol class="story rv" style="--d:.12s" aria-label="Historien vår" data-en-aria-label="Our story">
+    <li><b data-en="[year]">[år]</b><div><strong>Triaden</strong><span data-en="[The years at Triaden: what you ran there, and what you brought with you.]">[Tiden på Triaden: hva dere drev der, og hva dere tok med videre.]</span></div></li>
+    <li><b>2026</b><div><strong>Økern</strong><span data-en="Get2Gether opens at Økernveien 145, with three halls and room for 1,300 guests.">Get2Gether åpner i Økernveien 145, med tre saler og plass til 1 300 gjester.</span></div></li>
+    <li><b data-en="Today">I dag</b><div><strong data-en="[What we are known for]">[Det vi er kjent for]</strong><span data-en="[For example the food, the stages, the service – in your own words.]">[For eksempel maten, scenene, servicen – med egne ord.]</span></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="sec rev tex fe-top fe-bot" aria-labelledby="rev-h">
+ <div class="wrap">
+  <span class="eyebrow rv" data-en="08 — What guests remember">08 — Det gjestene husker</span>
   <h2 class="sr" id="rev-h" data-en="Reviews">Kundeomtaler</h2>
   <span class="qmark" aria-hidden="true">“</span>
   <div class="quotes" aria-live="polite">
@@ -786,7 +1006,7 @@ body{font-variant-numeric:lining-nums}
 <section class="sec book" id="booking" aria-labelledby="bk-h">
  <div class="wrap">
   <div class="sec-h">
-   <span class="eyebrow on-dark rv">07 — Booking</span>
+   <span class="eyebrow on-dark rv">09 — Booking</span>
    <h2 class="rv-line" id="bk-h" data-en="Find your date. <em>We’ll handle the rest.</em>">Finn din dato. <em>Vi tar resten.</em></h2>
    <p class="rv" style="--d:.15s;color:#BFB2A2" data-en="Choose an available date, tell us about your event, and get a tailored quote within [24 hours].">Velg en ledig dato, fortell oss om arrangementet, og få et skreddersydd tilbud innen [24 timer].</p>
   </div>
@@ -803,6 +1023,7 @@ body{font-variant-numeric:lining-nums}
      <fieldset><legend class="lbl" data-en="Event">Arrangement</legend><div class="chips" data-group="type"></div></fieldset>
      <fieldset><legend class="lbl" data-en="Number of guests">Antall gjester</legend><div class="chips" data-group="guests"></div></fieldset>
      <fieldset><legend class="lbl" data-en="Package">Pakke</legend><div class="chips" data-group="pkg"></div></fieldset>
+     <div class="insp-sel" data-if="hasInsp" hidden><span class="lbl" data-en="Chosen inspiration">Valgt inspirasjon</span><div class="chips" data-insp-list></div></div>
      <div class="fields">
       <label><span class="lbl" data-en="Name">Navn</span><input type="text" autocomplete="name"></label>
       <label><span class="lbl" data-en="Phone">Telefon</span><input type="tel" autocomplete="tel"></label>
@@ -829,13 +1050,21 @@ body{font-variant-numeric:lining-nums}
 
 <section class="sec faq tex fe-top" aria-labelledby="faq-h">
  <div class="wrap faq-g">
-  <div><span class="eyebrow rv" data-en="08 — Questions">08 — Spørsmål</span><h2 class="rv-line" id="faq-h" style="margin-top:24px;font-size:clamp(40px,4.4vw,68px)" data-en="Frequently asked <em>questions</em>">Ofte stilte <em>spørsmål</em></h2></div>
+  <div><span class="eyebrow rv" data-en="10 — Questions">10 — Spørsmål</span><h2 class="rv-line" id="faq-h" style="margin-top:24px;font-size:clamp(40px,4.4vw,68px)" data-en="Frequently asked <em>questions</em>">Ofte stilte <em>spørsmål</em></h2><a class="link rv" href="https://wa.me/4798888878" data-en="Ask us on WhatsApp <i></i>">Spør oss på WhatsApp <i></i></a></div>
   <div class="faq-l">
-   <details class="rv"><summary data-en="Can we bring our own catering?<i></i>">Kan vi ta med egen catering?<i></i></summary><p>[Svar fra Get2Gether]</p></details>
-   <details class="rv" style="--d:.05s"><summary data-en="How long can we use the venue?<i></i>">Hvor lenge kan vi disponere lokalet?<i></i></summary><p>[Svar fra Get2Gether]</p></details>
-   <details class="rv" style="--d:.1s"><summary data-en="Is there parking and step-free access?<i></i>">Er det parkering og god tilgjengelighet?<i></i></summary><p>[Svar fra Get2Gether]</p></details>
-   <details class="rv" style="--d:.15s"><summary data-en="Can we come for a viewing before we decide?<i></i>">Kan vi komme på visning før vi bestemmer oss?<i></i></summary><p>[Svar fra Get2Gether]</p></details>
-   <details class="rv" style="--d:.2s"><summary data-en="How do deposits and cancellations work?<i></i>">Hvordan fungerer depositum og avbestilling?<i></i></summary><p>[Svar fra Get2Gether]</p></details>
+   <h3 class="faq-c rv" data-en="Food and drink">Mat og drikke</h3>
+   <details class="rv"><summary data-en="Can we bring our own catering?<i></i>">Kan vi ta med egen catering?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.05s"><summary data-en="Do you offer halal food?<i></i>">Tilbyr dere halalmat?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.10s"><summary data-en="What are the rules on alcohol?<i></i>">Hva er reglene for alkohol?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <h3 class="faq-c rv" data-en="The venue and the evening">Lokalet og kvelden</h3>
+   <details class="rv"><summary data-en="How long can we use the venue?<i></i>">Hvor lenge kan vi disponere lokalet?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.05s"><summary data-en="When does the party have to end?<i></i>">Når må festen avsluttes?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.10s"><summary data-en="Can we bring our own DJ or band, and what applies to sound?<i></i>">Kan vi ta med egen DJ eller eget band, og hva gjelder for lyd?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.15s"><summary data-en="Is there parking and step-free access?<i></i>">Er det parkering og god tilgjengelighet?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <h3 class="faq-c rv" data-en="Booking and payment">Booking og betaling</h3>
+   <details class="rv"><summary data-en="Can we come for a viewing before we decide?<i></i>">Kan vi komme på visning før vi bestemmer oss?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.05s"><summary data-en="How much is the deposit, and when do we pay?<i></i>">Hvor mye er depositumet, og når betaler vi?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.10s"><summary data-en="What happens if we need to cancel or move the date?<i></i>">Hva skjer hvis vi må avbestille eller flytte datoen?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
   </div>
  </div>
 </section>
@@ -856,7 +1085,7 @@ body{font-variant-numeric:lining-nums}
   </div>
   <div class="legal">
    <span data-en="© 2026 Get2Gether – operated by Royal Banquet AS · Org. no. 930 208 817 · Registered in the Norwegian Register of Business Enterprises">© 2026 Get2Gether – drives av Royal Banquet AS · Org.nr. 930 208 817 · Registrert i Foretaksregisteret</span>
-   <nav aria-label="Juridisk" data-en-aria-label="Legal"><a href="#kontakt" data-en="Privacy">Personvern</a><a href="#kontakt" data-en="Cookies">Informasjonskapsler</a><a href="#kontakt" data-en="Booking terms">Bookingvilkår</a><button type="button" data-act="cookieOpen" data-en="Cookie settings">Innstillinger for informasjonskapsler</button></nav>
+   <nav aria-label="Juridisk" data-en-aria-label="Legal"><a href="#kontakt" data-en="Privacy">Personvern</a><a href="#kontakt" data-en="Cookies">Informasjonskapsler</a><a href="#kontakt" data-en="Booking terms">Bookingvilkår</a><button type="button" data-act="cookieOpen" data-en="Cookie settings">Innstillinger for informasjonskapsler</button><div class="lang" role="group" aria-label="Språk / Language"><button type="button" data-lang="nb" aria-pressed="true" lang="nb">Norsk</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false" lang="en">English</button></div></nav>
   </div>
  </div>
 </footer>
@@ -872,6 +1101,8 @@ body{font-variant-numeric:lining-nums}
  </div>
  <div class="row"><button type="button" data-act="cookieDecline" data-en="Decline all">Avslå alle</button><button type="button" class="pri" data-act="cookieAccept" data-en="Accept all">Godta alle</button><button type="button" class="txt" data-act="cookieCustom" data-bind="customLabel">Tilpass</button></div>
 </section>
+
+<div class="lang-hint" data-if="langHint" hidden role="status" lang="en"><span>This page is also available in English.</span><span style="display:flex;align-items:center;gap:4px"><button type="button" class="go" data-act="hintEn">Switch to English</button><button type="button" class="x" data-act="hintClose" aria-label="Close">×</button></span></div>
 
 <aside class="draft" data-draft><button type="button" data-act="draftClose" aria-label="Skjul" data-en-aria-label="Hide">×</button><b data-en="Design draft">Designutkast</b><span class="txt" data-en="Proposal for a new website. Text in [brackets] will be filled in, the photos are temporary illustrative images, and the booking is a demo that sends nothing.">Forslag til ny nettside. Tekst i [klammer] fylles inn, bildene er midlertidige illustrasjonsfoto, og bookingen er en demo som ikke sender noe.</span></aside>
 
@@ -893,6 +1124,8 @@ var T={galPin:['Scroll for å se','Scroll to explore'],galSwipe:['Dra for å se'
  wd:[['torsdag','fredag','lørdag','søndag','mandag','tirsdag','onsdag'],['Thursday','Friday','Saturday','Sunday','Monday','Tuesday','Wednesday']],
  st:[['ledig','reservert','booket'],['available','reserved','booked']],guests:[' gjester',' guests'],
  custom:['Tilpass','Customise'],save:['Lagre valg','Save choices'],
+ inspOn:['Velg som inspirasjon','Choose as inspiration'],inspOff:['Fjern fra valgte','Remove from chosen'],
+ inspN:[' oppsett valgt',' looks chosen'],inspN1:[' oppsett valgt',' look chosen'],inspShow:['Viser ','Showing '],inspUnit:[' oppsett',' looks'],
  cur:{Se:'View',Book:'Book',Dra:'Drag'}};
 function t(k){var v=T[k];return v[EN()?1:0]}
 var ATTRS=['alt','aria-label','content'];
@@ -915,7 +1148,7 @@ if(loader){
 }else startPage();
 
 /* ---------- grain on dark sections only ---------- */
-$$('.hero,.lok,.gal,.book,.ft').forEach(function(s){var g=D.createElement('div');g.className='grain';g.setAttribute('aria-hidden','true');s.appendChild(g)});
+$$('.hero,.lok,.gal,.about,.book,.ft').forEach(function(s){var g=D.createElement('div');g.className='grain';g.setAttribute('aria-hidden','true');s.appendChild(g)});
 
 /* ---------- smooth scroll ---------- */
 var lenis=null;
@@ -971,7 +1204,9 @@ function autoQ(){clearInterval(qt);if(!reduce)qt=setInterval(function(){showQ(qi
 autoQ();
 
 /* ---------- booking demo ---------- */
-var S={day:null,type:'Bryllup',guests:'500–800',pkg:'Komplett',sent:false,hint:false,cookie:true,custom:false};
+var hadLang=/[?&]lang=/.test(location.search);try{hadLang=hadLang||!!localStorage.getItem('g2g-lang')}catch(e){}
+var S={day:null,type:'Bryllup',guests:'500–800',pkg:'Komplett',sent:false,hint:false,cookie:true,custom:false,insp:[],filter:'alle',
+ langHint:!hadLang&&LANG==='nb'&&!/^(nb|nn|no)\b/i.test(navigator.language||'nb')};
 var booked=[2,3,9,10,14,16,17,21,23,24,30,31],pending=[4,18,28];
 var OPTS={type:[['Bryllup','Wedding'],['Mehndi / sangeet','Mehndi / sangeet'],['Firmafest','Corporate event'],['Konsert','Concert'],['Privat selskap','Private party']],
  guests:[['Under 200','Under 200'],['200–500','200–500'],['500–800','500–800'],['800–1 300','800–1,300']],
@@ -981,22 +1216,36 @@ var daysEl=$('[data-days]');
 function buildCal(){var h='';for(var b=0;b<3;b++)h+='<span class="blank"></span>';
  for(var n=1;n<=31;n++){var isB=booked.indexOf(n)>-1,isP=pending.indexOf(n)>-1,st=t('st')[isB?2:isP?1:0];h+='<button type="button" data-act="day" data-n="'+n+'"'+(isB?' disabled':'')+(isP?' class="pend"':'')+' aria-label="'+(EN()?n+' '+t('month'):n+'. '+t('month'))+', '+st+'">'+n+'</button>'}
  daysEl.innerHTML=h;
- $$('.chips').forEach(function(c){var g=c.dataset.group;c.innerHTML=OPTS[g].map(function(o){return '<button type="button" data-act="chip" data-group="'+g+'" data-val="'+o[0]+'">'+o[EN()?1:0]+'</button>'}).join('')});}
+ $$('.chips[data-group]').forEach(function(c){var g=c.dataset.group;c.innerHTML=OPTS[g].map(function(o){return '<button type="button" data-act="chip" data-group="'+g+'" data-val="'+o[0]+'">'+o[EN()?1:0]+'</button>'}).join('')});}
 buildCal();
+/* inspiration gallery: filter by occasion, pick favourites for the request */
+var tiles=$$('.insp-i'),inspG=$('.insp-g'),inspSt=$('[data-insp-status]'),inspL=$('[data-insp-list]');
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function inspName(f){return $('figcaption b',f).textContent}
+function inspMatch(f,k){return k==='alle'||(' '+f.dataset.tags+' ').indexOf(' '+k+' ')>-1}
+function inspFilter(animate){var n=0;
+ tiles.forEach(function(f){var show=inspMatch(f,S.filter);f.hidden=!show;if(show){n++;if(animate)f.classList.add('in')}});
+ $$('[data-act="inspFilter"]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===S.filter);var c=$('[data-n]',b);if(c)c.textContent=tiles.filter(function(f){return inspMatch(f,b.dataset.f)}).length});
+ if(animate&&inspG&&!reduce){inspG.classList.remove('sw');void inspG.offsetWidth;inspG.classList.add('sw')}
+ if(animate&&inspSt)inspSt.textContent=t('inspShow')+n+t('inspUnit');
+}
+inspFilter(false);
 function dateLabel(){if(!S.day)return t('pick');var w=t('wd')[(S.day-1)%7];return EN()?w+' '+S.day+' July 2027':w+' '+S.day+'. juli 2027'}
 function render(){
  $$('[data-act="day"]',daysEl).forEach(function(el){var on=S.day===+el.dataset.n;el.classList.toggle('sel',on);el.setAttribute('aria-pressed',on)});
  $$('[data-act="chip"]').forEach(function(el){var on=S[el.dataset.group]===el.dataset.val;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)});
  var summary=EN()?optLabel('type',S.type).toLowerCase().replace('mehndi / sangeet','mehndi / sangeet')+', '+optLabel('guests',S.guests)+t('guests')+', '+optLabel('pkg',S.pkg)+' package'
   :S.type.toLowerCase()+', '+S.guests+t('guests')+', pakke '+S.pkg;
- var binds={dateLabel:dateLabel(),summary:summary,customLabel:t(S.custom?'save':'custom')};
+ tiles.forEach(function(f){var on=S.insp.indexOf(f.dataset.id)>-1,pb=$('.insp-pick',f);f.classList.toggle('sel',on);pb.setAttribute('aria-pressed',on);pb.setAttribute('aria-label',t(on?'inspOff':'inspOn')+': '+inspName(f))});
+ if(inspL)inspL.innerHTML=S.insp.map(function(id){var f=$('.insp-i[data-id="'+id+'"]');if(!f)return '';var nm=esc(inspName(f));return '<button type="button" class="on" data-act="insp" data-id="'+id+'" aria-label="'+t('inspOff')+': '+nm+'">'+nm+' <span aria-hidden="true">×</span></button>'}).join('');
+ var binds={dateLabel:dateLabel(),summary:summary,customLabel:t(S.custom?'save':'custom'),inspCount:S.insp.length+t(S.insp.length===1?'inspN1':'inspN')};
  $$('[data-bind]').forEach(function(el){el.textContent=binds[el.dataset.bind]});
- var ifs={showCookie:S.cookie,showCustom:S.custom,showForm:!S.sent,sent:S.sent,showHint:S.hint};
+ var ifs={showCookie:S.cookie,showCustom:S.custom,showForm:!S.sent,sent:S.sent,showHint:S.hint,hasInsp:S.insp.length>0,langHint:S.langHint};
  $$('[data-if]').forEach(function(el){el.hidden=!ifs[el.dataset.if]});
 }
 window.__g2gLang=function(){buildCal();render();galMode();$$('[data-count]').forEach(function(el){if(el.classList.contains('in')||!io){var v=+el.dataset.count;el.textContent=(el.dataset.pre||'')+v.toLocaleString(EN()?'en-GB':'nb-NO')}})};
 D.addEventListener('click',function(e){
- var lb=e.target.closest('[data-lang]');if(lb){applyLang(lb.dataset.lang);return}
+ var lb=e.target.closest('[data-lang]');if(lb){S.langHint=false;applyLang(lb.dataset.lang);return}
  var pk=e.target.closest('[data-pkg]');if(pk){S.pkg=pk.dataset.pkg;render()}
  var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act;
  if(a==='menu'){setMenu(!menu.classList.contains('open'));return}
@@ -1010,10 +1259,16 @@ D.addEventListener('click',function(e){
  else if(a==='cookieAccept'||a==='cookieDecline'){S.cookie=false;S.custom=false}
  else if(a==='cookieCustom'){if(S.custom){S.cookie=false;S.custom=false}else S.custom=true}
  else if(a==='cookieOpen'){S.cookie=true}
+ else if(a==='insp'){var ix=S.insp.indexOf(el.dataset.id);if(ix>-1)S.insp.splice(ix,1);else S.insp.push(el.dataset.id)}
+ else if(a==='inspFilter'){S.filter=el.dataset.f;inspFilter(true)}
+ else if(a==='hintEn'){S.langHint=false;applyLang('en');return}
+ else if(a==='hintClose'){S.langHint=false}
  render();
 });
 $$('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
 render();
+/* the comparison table becomes a grid on small screens: keep its table semantics */
+(function(){var tb=$('.cmp-t');if(!tb)return;tb.setAttribute('role','table');$$('thead,tbody,tfoot',tb).forEach(function(x){x.setAttribute('role','rowgroup')});$$('tr',tb).forEach(function(x){x.setAttribute('role','row')});$$('th[scope=col]',tb).forEach(function(x){x.setAttribute('role','columnheader')});$$('th[scope=row]',tb).forEach(function(x){x.setAttribute('role','rowheader')});$$('td',tb).forEach(function(x){x.setAttribute('role','cell')})})();
 
 var dr=$('[data-draft]');if(dr){setTimeout(function(){dr.classList.add('mini')},9000);dr.addEventListener('click',function(e){if(dr.classList.contains('mini')&&!e.target.closest('button')){dr.classList.remove('mini')}})}
 
@@ -1022,6 +1277,7 @@ var hdr=$('.hdr'),prog=$('.prog'),hero=$('.hero'),hm=$('.hero-media'),hc=$('.her
 (function loop(){var y=scrollY;if(y!==last||innerWidth!==lastW){last=y;lastW=innerWidth;
  var max=R.scrollHeight-innerHeight;prog.style.transform='scaleX('+(max>0?y/max:0)+')';
  hdr.classList.toggle('scrolled',y>60);
+ if(S.langHint&&y>innerHeight*.6){S.langHint=false;render()}
  if(!reduce&&y<innerHeight*1.3){hm.style.transform='translate3d(0,'+(y*.3)+'px,0) scale('+(1+y*.00015)+')';hc.style.transform='translate3d(0,'+(y*.12)+'px,0)';hc.style.opacity=Math.max(0,1-y/(innerHeight*.8));if(cue)cue.style.opacity=Math.max(0,1-y/200)}
  if(pinned){var r=gal.getBoundingClientRect(),span=Math.max(1,gal.offsetHeight-innerHeight),p=Math.min(1,Math.max(0,-r.top/span));track.style.transform='translate3d('+(-p*travel)+'px,0,0)';galIndex(p);
   if(!reduce)slides.forEach(function(f){var fr=f.getBoundingClientRect(),c=(fr.left+fr.width/2)/innerWidth-.5,im=$('img',f);im.style.transform='scale(1.12) translateX('+(c*-6)+'%)'})}
