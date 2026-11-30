@@ -748,6 +748,25 @@ body{font-variant-numeric:lining-nums}
 .faq .link{margin-top:32px}
 @media (min-width:901px){.faq-g>div:first-child{position:sticky;top:120px;align-self:start}}
 @media (max-width:640px){.faq-c{padding-top:36px}}
+
+/* ===== Round 3b: film frames for both wide and upright clips ===== */
+.films{grid-column:1/span 8;display:flex;flex-wrap:wrap;gap:clamp(12px,1.4vw,20px)}
+.film{position:relative;margin:0;min-width:0}
+.film-l{flex:1.7778 1 0}.film-l .ph{aspect-ratio:16/9}
+.film-p{flex:.5625 1 0}.film-p .ph{aspect-ratio:9/16}
+.film-p .film-play{width:56px;height:56px;margin:-28px 0 0 -28px}
+.film-p .film-play::after{border-left-width:12px;border-top-width:8px;border-bottom-width:8px;margin-left:4px}
+.films-c{flex:0 0 100%;margin:0;font-size:13.5px;line-height:1.5;color:#BFB2A2}
+.js .films .film-play,.js .films .tag{opacity:0;transition:opacity .9s var(--ease) .5s}
+.js .films.in .film-play,.js .films.in .tag{opacity:1}
+.story{padding-left:clamp(0px,1.2vw,16px)}
+@media (max-width:900px){.films{grid-column:1/-1}.story{padding-left:0}}
+@media (max-width:640px){
+ .film-l{flex:0 0 100%}
+ .film-p{flex:0 0 42%}
+ .films-c{flex:1 1 0;min-width:0;align-self:center;padding-left:6px}
+}
+@media (prefers-reduced-motion:reduce){.js .films .film-play,.js .films .tag{opacity:1}}
 </style>
 </head>
 <body>
@@ -807,7 +826,7 @@ body{font-variant-numeric:lining-nums}
   <span class="eyebrow on-dark hero-in" style="--d:.2s" data-en="Event venue · Økern, Oslo">Selskapslokale · Økern, Oslo</span>
   <h1 class="hero-in" style="--d:.35s" data-en="Where the big moments <em>have room</em>">Der de store øyeblikkene <em>får plass</em></h1>
   <div class="hero-side">
-  <p class="lead hero-in" style="--d:.55s" data-en="Weddings, mehndi, corporate events and concerts in three halls with room for up to 1,300 guests and almost 500 parking spaces – with warm, personal service.">Bryllup, mehndi, firmafester og konserter i tre saler med plass til opptil 1 300 gjester og nesten 500 parkeringsplasser – med varm og personlig service.</p>
+  <p class="lead hero-in" style="--d:.55s" data-en="Weddings, mehndi, corporate events and concerts in three halls with room for up to 1,300 guests and around 500 parking spaces – with warm, personal service.">Bryllup, mehndi, firmafester og konserter i tre saler med plass til opptil 1 300 gjester og rundt 500 parkeringsplasser – med varm og personlig service.</p>
   <div class="hero-cta hero-in" style="--d:.7s">
    <a class="btn light" href="#booking" data-en="Book a viewing">Book en visning</a>
    <a class="link" href="#galleri" data-en="See our stages <i></i>">Se scenene våre <i></i></a>
@@ -831,8 +850,8 @@ body{font-variant-numeric:lining-nums}
  <div class="wrap">
   <span class="eyebrow rv" id="velkommen" data-en="01 — Welcome">01 — Velkommen</span>
   <div class="intro-g">
-   <p class="statement rv-line" data-en="One of Scandinavia’s largest event venues – built for celebrations that <em>refuse to be scaled down.</em>">Et av Skandinavias største selskapslokaler – bygget for feiringer som <em>ikke lar seg krympe.</em></p>
-   <p class="lead rv" style="--d:.15s" data-en="From an intimate dinner for fifty to a wedding for a thousand. We set the stage, the lighting and the room around you – and take care of the rest.">Fra en intim middag for femti til et bryllup for tusen. Vi setter opp scenen, lyset og rommet etter dere – og tar oss av resten.</p>
+   <p class="statement rv-line" data-en="One of Scandinavia’s largest event venues – built for celebrations that <em>need the room.</em>">Et av Skandinavias største selskapslokaler – bygget for feiringer som <em>trenger plass.</em></p>
+   <p class="lead rv" style="--d:.15s" data-en="From an intimate dinner for fifty to a wedding for a thousand. We set the stage, the lighting and the room around you – and take care of the rest.">Fra en intim middag for femti til et bryllup for tusen. Vi setter opp scenen, lyset og rommet slik dere vil ha det – og tar oss av resten.</p>
   </div>
   <div class="facts" aria-label="Nøkkeltall" data-en-aria-label="Key figures">
    <div class="rv"><strong data-count="1300">1 300</strong><span data-en="guests across three halls">gjester fordelt på tre saler</span></div>
@@ -853,7 +872,7 @@ body{font-variant-numeric:lining-nums}
   <div class="ev">
    <a class="card c1 rv-img" href="#booking" data-cur="Book"><div class="ph"><img src="assets/white-florals.jpg" alt="Langbord med hvite roser og krystallstaker" data-en-alt="Long table with white roses and crystal candlesticks" loading="lazy"></div><div class="card-t"><small>01</small><h3 data-en="Weddings">Bryllup</h3><span class="arr"></span><p data-en="From ceremony to last dance, for up to 1,300 guests.">Fra vielse til siste dans, for opptil 1 300 gjester.</p></div></a>
    <a class="card c2 rv-img" href="#booking" data-cur="Book" style="--d:.1s"><div class="ph"><img src="assets/garland-lights.jpg" alt="Blomsterkranser og lysslynger over en mehndi-scene utendørs" data-en-alt="Marigold garlands and string lights above an outdoor mehndi stage" loading="lazy"></div><div class="card-t"><small>02</small><h3 data-en="Mehndi and sangeet">Mehndi og sangeet</h3><span class="arr"></span><p data-en="Colour, music and tradition at full scale.">Farger, musikk og tradisjon i full skala.</p></div></a>
-   <a class="card c3 rv-img" href="#booking" data-cur="Book" style="--d:.2s"><div class="ph"><img src="assets/dinner-guests.jpg" alt="Gjester ved langbord under lysslynger" data-en-alt="Guests at long tables beneath string lights" loading="lazy"></div><div class="card-t"><small>03</small><h3 data-en="Corporate events">Firmafest</h3><span class="arr"></span><p data-en="Christmas parties, summer parties and anniversaries.">Julebord, sommerfest og jubileer.</p></div></a>
+   <a class="card c3 rv-img" href="#booking" data-cur="Book" style="--d:.2s"><div class="ph"><img src="assets/dinner-guests.jpg" alt="Gjester ved langbord under lysslynger" data-en-alt="Guests at long tables beneath string lights" loading="lazy"></div><div class="card-t"><small>03</small><h3 data-en="Corporate events">Firmafest</h3><span class="arr"></span><p data-en="Christmas parties, summer parties and anniversaries.">Julebord, sommerfester og jubileer.</p></div></a>
    <a class="card c4 rv-img" href="#booking" data-cur="Book"><div class="ph"><img src="assets/dhol-drummer.jpg" alt="Musiker som spiller dhol i oransje turban" data-en-alt="Musician in an orange turban playing the dhol" loading="lazy"></div><div class="card-t"><small>04</small><h3 data-en="Concerts and culture">Konsert og kultur</h3><span class="arr"></span><p data-en="Stage, lighting and room for a big audience.">Scene, lys og plass til et stort publikum.</p></div></a>
    <a class="card c5 rv-img" href="#booking" data-cur="Book" style="--d:.1s"><div class="ph"><img src="assets/thali-food.jpg" alt="Indiske retter servert i messingboller" data-en-alt="Indian dishes served in brass bowls" loading="lazy"></div><div class="card-t"><small>05</small><h3 data-en="Private parties">Privat selskap</h3><span class="arr"></span><p data-en="Birthdays, confirmations and family celebrations.">Bursdager, konfirmasjoner og familiefester.</p></div></a>
   </div>
@@ -867,7 +886,7 @@ body{font-variant-numeric:lining-nums}
    <span class="big-num" aria-hidden="true">1300</span>
    <span class="eyebrow rv" data-en="03 — The venue">03 — Lokalet</span>
    <h2 class="rv-line" id="lok-h" data-en="Three halls. <em>Room for 1,300.</em>">Tre saler. <em>Plass til 1 300.</em></h2>
-   <p class="lead rv" data-en="Three halls of different sizes give you the right room for everything from intimate dinners to large weddings and concerts – with stage, lighting and decor set up the way you want.">Tre saler i ulike størrelser gir riktig rom for alt fra intime middager til store bryllup og konserter – med scene, lys og dekor satt opp etter ditt ønske.</p>
+   <p class="lead rv" data-en="Three halls of different sizes give you the right room for everything from intimate dinners to large weddings and concerts – with stage, lighting and decor set up the way you want.">Tre saler i ulike størrelser gir riktig rom for alt fra intime middager til store bryllup og konserter – med scene, lys og dekor satt opp slik dere ønsker.</p>
    <div class="halls rv" style="--d:.1s">
     <div><span data-en="Hall 1 – [name]">Sal 1 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong><small data-en="<b>Best for</b>[e.g. large weddings and concerts]"><b>Passer best til</b>[f.eks. store bryllup og konserter]</small></div>
     <div><span data-en="Hall 2 – [name]">Sal 2 – [navn]</span><strong data-en="[number] guests">[antall] gjester</strong><small data-en="<b>Best for</b>[e.g. mehndi, sangeet and corporate events]"><b>Passer best til</b>[f.eks. mehndi, sangeet og firmafester]</small></div>
@@ -884,7 +903,7 @@ body{font-variant-numeric:lining-nums}
   <div class="wrap gal-h">
    <div style="display:grid;gap:24px">
     <span class="eyebrow on-dark rv" data-en="04 — Stage concepts">04 — Scenekonsepter</span>
-    <h2 class="rv-line" id="gal-h" data-en="Choose a stage. <em>Make it yours.</em>">Velg en scene. <em>Gjør den til din.</em></h2>
+    <h2 class="rv-line" id="gal-h" data-en="Choose a stage. <em>Make it yours.</em>">Velg en scene. <em>Gjør den til deres.</em></h2>
    </div>
    <div class="gal-meta"><span class="count"><b data-gc>01</b><span> / 05</span></span><span class="gal-bar"><i></i></span><span class="gal-hint">Dra eller scroll</span></div>
   </div>
@@ -933,7 +952,7 @@ body{font-variant-numeric:lining-nums}
    <p class="muted rv" style="--d:.15s" data-en="Choose how much you want to do yourselves – and how much we should take care of.">Velg selv hvor mye dere vil gjøre – og hvor mye vi skal ta oss av.</p>
   </div>
   <div class="pk">
-   <div class="rv"><h3 data-en="Venue">Lokale</h3><p class="muted" style="margin:0" data-en="For those with their own planner and suppliers.">For dere som har egen planlegger og leverandører.</p><div class="price" data-en="<small>From</small>NOK [price]"><small>Fra</small>kr [pris]</div><ul><li data-en="Any hall – or all three">Valgfri sal – eller alle tre</li><li data-en="Tables and chairs">Bord og stoler</li><li data-en="Access from [time] to [time]">Tilgang fra [kl.] til [kl.]</li><li data-en="[More included]">[Mer inkludert]</li></ul><a class="btn" href="#booking" data-pkg="Lokale" data-en="Choose Venue">Velg Lokale</a></div>
+   <div class="rv"><h3 data-en="Venue">Lokale</h3><p class="muted" style="margin:0" data-en="For those with their own planner and suppliers.">For dere som har egen planlegger og egne leverandører.</p><div class="price" data-en="<small>From</small>NOK [price]"><small>Fra</small>kr [pris]</div><ul><li data-en="Any hall – or all three">Valgfri sal – eller alle tre</li><li data-en="Tables and chairs">Bord og stoler</li><li data-en="Access from [time] to [time]">Tilgang fra [kl.] til [kl.]</li><li data-en="[More included]">[Mer inkludert]</li></ul><a class="btn" href="#booking" data-pkg="Lokale" data-en="Choose Venue">Velg Lokale</a></div>
    <div class="feat rv" style="--d:.1s"><span class="tag" data-en="Most popular">Mest valgt</span><h3 data-en="Complete">Komplett</h3><p class="muted" style="margin:0" data-en="The venue fully decorated, with stage, sound and lighting.">Lokalet ferdig dekorert, med scene, lyd og lys.</p><div class="price" data-en="<small>From</small>NOK [price]"><small>Fra</small>kr [pris]</div><ul><li data-en="Everything in Venue">Alt i Lokale</li><li data-en="A stage concept of your choice">Scenekonsept etter eget valg</li><li data-en="Sound and lighting">Lyd og lys</li><li data-en="[More included]">[Mer inkludert]</li></ul><a class="btn light" href="#booking" data-pkg="Komplett" data-en="Choose Complete">Velg Komplett</a></div>
    <div class="rv" style="--d:.2s"><h3 data-en="Signature">Signatur</h3><p class="muted" style="margin:0" data-en="We plan and run the whole day.">Vi planlegger og gjennomfører hele dagen.</p><div class="price" data-en="<small>From</small>NOK [price]"><small>Fra</small>kr [pris]</div><ul><li data-en="Everything in Complete">Alt i Komplett</li><li data-en="Bespoke stage and flowers">Skreddersydd scene og blomster</li><li data-en="Catering and staff">Servering og personale</li><li data-en="A dedicated coordinator">Egen koordinator</li></ul><a class="btn" href="#booking" data-pkg="Signatur" data-en="Choose Signature">Velg Signatur</a></div>
   </div>
@@ -968,17 +987,24 @@ body{font-variant-numeric:lining-nums}
    <p class="rv" style="--d:.15s" data-en="Get2Gether opened at Økern in the summer of 2026. [Two or three sentences about who is behind it, and why you built a venue of this size.]">Get2Gether åpnet på Økern sommeren 2026. [To–tre setninger om hvem som står bak, og hvorfor dere bygget et lokale i denne størrelsen.]</p>
   </div>
   <div class="about-g">
-   <figure class="film rv-img">
-    <div class="film-v">
+   <div class="films rv-img">
+    <figure class="film film-l">
      <div class="ph">
-      <!-- Videoplass (ekte festvideo): <video controls playsinline preload="none" poster="assets/party-poster.jpg"><source src="assets/party.mp4" type="video/mp4"></video> -->
+      <!-- Videoplass, liggende 16:9 (ekte festvideo): <video controls playsinline preload="none" poster="assets/party-poster.jpg"><source src="assets/party.mp4" type="video/mp4"></video> -->
       <img src="assets/dinner-guests.jpg" alt="Gjester ved langbord under lysslynger" data-en-alt="Guests at long tables beneath string lights" loading="lazy">
      </div>
      <span class="film-play" aria-hidden="true"></span>
      <span class="tag" data-en="Film to come">Film kommer</span>
-    </div>
-    <figcaption data-en="Space for a film from a real celebration at Get2Gether. Illustrative photo until the recording is ready.">Plass til film fra en ekte feiring hos Get2Gether. Illustrasjonsfoto til opptaket er klart.</figcaption>
-   </figure>
+    </figure>
+    <figure class="film film-p">
+     <div class="ph">
+      <!-- Videoplass, stående 9:16 (mobilklipp / reel): <video controls playsinline preload="none" poster="assets/reel-poster.jpg"><source src="assets/reel.mp4" type="video/mp4"></video> -->
+      <img src="assets/dhol-drummer.jpg" alt="Musiker som spiller dhol" data-en-alt="Musician playing the dhol" loading="lazy" style="object-position:50% 20%">
+     </div>
+     <span class="film-play" aria-hidden="true"></span>
+    </figure>
+    <p class="films-c" data-en="Space for films from real celebrations at Get2Gether: one wide film and one upright phone clip. Illustrative photos until the recordings are ready.">Plass til film fra ekte feiringer hos Get2Gether: én liggende film og ett stående mobilklipp. Illustrasjonsfoto til opptakene er klare.</p>
+   </div>
    <ol class="story rv" style="--d:.12s" aria-label="Historien vår" data-en-aria-label="Our story">
     <li><b data-en="[year]">[år]</b><div><strong>Triaden</strong><span data-en="[The years at Triaden: what you ran there, and what you brought with you.]">[Tiden på Triaden: hva dere drev der, og hva dere tok med videre.]</span></div></li>
     <li><b>2026</b><div><strong>Økern</strong><span data-en="Get2Gether opens at Økernveien 145, with three halls and room for 1,300 guests.">Get2Gether åpner i Økernveien 145, med tre saler og plass til 1 300 gjester.</span></div></li>
@@ -1007,12 +1033,12 @@ body{font-variant-numeric:lining-nums}
  <div class="wrap">
   <div class="sec-h">
    <span class="eyebrow on-dark rv">09 — Booking</span>
-   <h2 class="rv-line" id="bk-h" data-en="Find your date. <em>We’ll handle the rest.</em>">Finn din dato. <em>Vi tar resten.</em></h2>
+   <h2 class="rv-line" id="bk-h" data-en="Find your date. <em>We’ll handle the rest.</em>">Finn datoen. <em>Vi tar oss av resten.</em></h2>
    <p class="rv" style="--d:.15s;color:#BFB2A2" data-en="Choose an available date, tell us about your event, and get a tailored quote within [24 hours].">Velg en ledig dato, fortell oss om arrangementet, og få et skreddersydd tilbud innen [24 timer].</p>
   </div>
   <div class="book-g">
    <div class="cal rv">
-    <div class="cal-h"><b data-en="July 2027">Juli 2027</b><span data-en="Example – will connect to the live calendar">Eksempel – kobles til live kalender</span></div>
+    <div class="cal-h"><b data-en="July 2027">Juli 2027</b><span data-en="Example – will connect to the live calendar">Eksempel – kobles til den ekte kalenderen</span></div>
     <div class="dow" aria-hidden="true" data-en="<span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span>"><span>MA</span><span>TI</span><span>ON</span><span>TO</span><span>FR</span><span>LØ</span><span>SØ</span></div>
     <div class="days" data-days></div>
     <div class="legend" data-en="<span><i></i>Available</span><span><i class='p'></i>Reserved</span><span><i class='b'></i>Booked</span><span><i class='s'></i>Your choice</span>"><span><i></i>Ledig</span><span><i class="p"></i>Reservert</span><span><i class="b"></i>Booket</span><span><i class="s"></i>Ditt valg</span></div>
@@ -1036,7 +1062,7 @@ body{font-variant-numeric:lining-nums}
      </div>
      <span class="hint" data-if="showHint" hidden data-en="Please choose an available date in the calendar first.">Velg en ledig dato i kalenderen først.</span>
      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><button type="button" class="btn light" data-act="send" data-en="Send request">Send forespørsel</button></div>
-     <span class="small" data-en="The request is not binding. The date is held for [48 hours] while we prepare your quote. We use your details only to reply to you – read more in our <a href='#kontakt'>privacy policy</a>.">Forespørselen er ikke bindende. Datoen holdes av i [48 timer] mens vi lager tilbudet. Vi bruker opplysningene dine til å svare deg – les mer i vår <a href="#kontakt">personvernerklæring</a>.</span>
+     <span class="small" data-en="The request is not binding. The date is held for [48 hours] while we prepare your quote. We use your details only to reply to you – read more in our <a href='#kontakt'>privacy policy</a>.">Forespørselen er ikke bindende. Datoen holdes av i [48 timer] mens vi lager tilbudet. Vi bruker opplysningene dine kun til å svare deg – les mer i vår <a href="#kontakt">personvernerklæring</a>.</span>
     </div>
     <div data-if="sent" hidden class="thanks">
      <b data-en="Thank you.">Tusen takk.</b>
@@ -1060,7 +1086,7 @@ body{font-variant-numeric:lining-nums}
    <details class="rv"><summary data-en="How long can we use the venue?<i></i>">Hvor lenge kan vi disponere lokalet?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
    <details class="rv" style="--d:0.05s"><summary data-en="When does the party have to end?<i></i>">Når må festen avsluttes?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
    <details class="rv" style="--d:0.10s"><summary data-en="Can we bring our own DJ or band, and what applies to sound?<i></i>">Kan vi ta med egen DJ eller eget band, og hva gjelder for lyd?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
-   <details class="rv" style="--d:0.15s"><summary data-en="Is there parking and step-free access?<i></i>">Er det parkering og god tilgjengelighet?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
+   <details class="rv" style="--d:0.15s"><summary data-en="Is there parking and step-free access?<i></i>">Er det parkering og trinnfri adkomst?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
    <h3 class="faq-c rv" data-en="Booking and payment">Booking og betaling</h3>
    <details class="rv"><summary data-en="Can we come for a viewing before we decide?<i></i>">Kan vi komme på visning før vi bestemmer oss?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
    <details class="rv" style="--d:0.05s"><summary data-en="How much is the deposit, and when do we pay?<i></i>">Hvor mye er depositumet, og når betaler vi?<i></i></summary><p data-en="[Answer from Get2Gether]">[Svar fra Get2Gether]</p></details>
@@ -1078,7 +1104,7 @@ body{font-variant-numeric:lining-nums}
    <div class="hero-cta rv"><a class="btn light" href="#booking" data-en="Book a viewing">Book en visning</a><a class="link" href="https://wa.me/4798888878" style="color:var(--ivory)" data-en="Chat on WhatsApp <i></i>">Chat på WhatsApp <i></i></a></div>
   </div>
   <div class="ft-g">
-   <div class="ft-logo"><img src="assets/logo-champagne.png" alt="Get2Gether Selskapslokaler" loading="lazy"><p data-en="Your dream celebration starts right here.">Din drømmefeiring starter akkurat her.</p></div>
+   <div class="ft-logo"><img src="assets/logo-champagne.png" alt="Get2Gether Selskapslokaler" loading="lazy"><p data-en="Your dream celebration starts here.">Drømmefeiringen deres starter her.</p></div>
    <div><h3 data-en="Contact">Kontakt</h3><ul><li><a href="tel:+4795559665">+47 955 59 665</a></li><li><a href="tel:+4790119198">+47 901 19 198</a></li><li><a href="tel:+4798888878">+47 988 88 878</a></li><li><a href="tel:+4791157644">+47 911 57 644</a></li><li>[booking@get2gether.no]</li></ul></div>
    <div><h3 data-en="Follow us">Følg oss</h3><ul><li><a href="https://www.instagram.com/get2gether25">Instagram</a></li><li><a href="https://www.facebook.com/share/1A5NaCcQ3e/">Facebook</a></li><li><a href="https://wa.me/4798888878">WhatsApp</a></li></ul></div>
    <div><h3 data-en="Visit us">Besøk oss</h3><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%98kernveien+145%2C+0580+Oslo"><i class="pin"></i><b>Økernveien 145</b><span data-en="0580 Oslo · Viewings by appointment">0580 Oslo · Visning etter avtale</span><span data-en="[Parking] · [Nearest metro / bus]">[Parkering] · [Nærmeste T-bane / buss]</span><em data-en="Open in maps →">Åpne i kart →</em></a></div>
