@@ -802,7 +802,7 @@ body{font-variant-numeric:lining-nums}
    <li><a href="#kontakt" data-img="7" data-en="<small>08</small>Contact"><small>08</small>Kontakt</a></li>
   </ol>
   <div class="menu-foot">
-   <span>Økernveien 145, 0580 Oslo</span>
+   <a data-dir href="https://www.google.com/maps/dir/?api=1&amp;destination=%C3%98kernveien+145%2C+0580+Oslo" target="_blank" rel="noopener">Økernveien 145, 0580 Oslo</a>
    <a href="tel:+4795559665">+47 955 59 665</a>
    <a href="https://wa.me/4798888878">WhatsApp</a>
    <a href="https://www.instagram.com/get2gether25">Instagram</a>
@@ -1107,7 +1107,7 @@ body{font-variant-numeric:lining-nums}
    <div class="ft-logo"><img src="assets/logo-champagne.png" alt="Get2Gether Selskapslokaler" loading="lazy"><p data-en="Your dream celebration starts here.">Drømmefeiringen deres starter her.</p></div>
    <div><h3 data-en="Contact">Kontakt</h3><ul><li><a href="tel:+4795559665">+47 955 59 665</a></li><li><a href="tel:+4790119198">+47 901 19 198</a></li><li><a href="tel:+4798888878">+47 988 88 878</a></li><li><a href="tel:+4791157644">+47 911 57 644</a></li><li>[booking@get2gether.no]</li></ul></div>
    <div><h3 data-en="Follow us">Følg oss</h3><ul><li><a href="https://www.instagram.com/get2gether25">Instagram</a></li><li><a href="https://www.facebook.com/share/1A5NaCcQ3e/">Facebook</a></li><li><a href="https://wa.me/4798888878">WhatsApp</a></li></ul></div>
-   <div><h3 data-en="Visit us">Besøk oss</h3><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%98kernveien+145%2C+0580+Oslo"><i class="pin"></i><b>Økernveien 145</b><span data-en="0580 Oslo · Viewings by appointment">0580 Oslo · Visning etter avtale</span><span data-en="[Parking] · [Nearest metro / bus]">[Parkering] · [Nærmeste T-bane / buss]</span><em data-en="Open in maps →">Åpne i kart →</em></a></div>
+   <div><h3 data-en="Visit us">Besøk oss</h3><a class="map" data-dir href="https://www.google.com/maps/dir/?api=1&amp;destination=%C3%98kernveien+145%2C+0580+Oslo" target="_blank" rel="noopener" aria-label="Veibeskrivelse til Get2Gether, Økernveien 145, 0580 Oslo" data-en-aria-label="Directions to Get2Gether, Økernveien 145, 0580 Oslo"><i class="pin"></i><b>Økernveien 145</b><span data-en="0580 Oslo · Viewings by appointment">0580 Oslo · Visning etter avtale</span><span data-en="[Parking] · [Nearest metro / bus]">[Parkering] · [Nærmeste T-bane / buss]</span><em data-en="Get directions →">Få veibeskrivelse →</em></a></div>
   </div>
   <div class="legal">
    <span data-en="© 2026 Get2Gether – operated by Royal Banquet AS · Org. no. 930 208 817 · Registered in the Norwegian Register of Business Enterprises">© 2026 Get2Gether – drives av Royal Banquet AS · Org.nr. 930 208 817 · Registrert i Foretaksregisteret</span>
@@ -1293,6 +1293,8 @@ D.addEventListener('click',function(e){
 });
 $$('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
 render();
+/* directions: Apple devices open Apple Maps, everything else Google Maps (its app on Android, the website on computers) */
+if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))$$('[data-dir]').forEach(function(a){a.href='https://maps.apple.com/?daddr='+encodeURIComponent('Økernveien 145, 0580 Oslo')+'&dirflg=d'});
 /* the comparison table becomes a grid on small screens: keep its table semantics */
 (function(){var tb=$('.cmp-t');if(!tb)return;tb.setAttribute('role','table');$$('thead,tbody,tfoot',tb).forEach(function(x){x.setAttribute('role','rowgroup')});$$('tr',tb).forEach(function(x){x.setAttribute('role','row')});$$('th[scope=col]',tb).forEach(function(x){x.setAttribute('role','columnheader')});$$('th[scope=row]',tb).forEach(function(x){x.setAttribute('role','rowheader')});$$('td',tb).forEach(function(x){x.setAttribute('role','cell')})})();
 
