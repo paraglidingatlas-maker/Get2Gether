@@ -22,10 +22,10 @@ jobs:
         env:
           H: ${{ secrets.FTP_SERVER }}
         run: |
-          for port in 21 22 990; do
-            if timeout 8 bash -c "</dev/tcp/$H/$port" 2>/dev/null; then echo "port $port open"; else echo "port $port closed"; fi
-          done
-          timeout 8 bash -c "exec 3<>/dev/tcp/$H/21; head -c 200 <&3" 2>/dev/null || true
+          for h in "$H" 91.189.182.7; do for port in 21 22 990; do
+            if timeout 8 bash -c "</dev/tcp/$h/$port" 2>/dev/null; then echo "host $h port $port open"; else echo "host $h port $port closed"; fi
+          done; done
+          timeout 8 bash -c "exec 3<>/dev/tcp/91.189.182.7/21; head -c 200 <&3" 2>/dev/null || true
       - name: Upload to ServeTheWorld
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
