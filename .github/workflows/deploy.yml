@@ -1,0 +1,29 @@
+name: Deploy to get2gether.no
+# Every push to main uploads the site to ServeTheWorld (HST-PRM, folder /get2gether.no).
+# The repo copy keeps noindex for the GitHub Pages review copy; the live build drops it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy-live
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build live copy
+        run: |
+          mkdir dist
+          cp -r assets *.html dist/
+          grep -v 'name="robots" content="noindex' index.html > dist/index.html
+          printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
+          ! grep -q 'noindex' dist/index.html
+      - name: Upload to ServeTheWorld
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./
