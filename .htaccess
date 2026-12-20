@@ -1,0 +1,6 @@
+# Old WordPress links (e.g. /resources-home/, /about-us/) have no page on the new site.
+# Send any address that is not a real file or folder to the home page.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ / [R=301,L]
