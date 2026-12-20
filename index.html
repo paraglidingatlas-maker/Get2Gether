@@ -771,6 +771,11 @@ body{font-variant-numeric:lining-nums}
 /* ===== W3.4 real photos ===== */
 .hero-media picture{display:block;width:100%;height:100%}
 @media (max-width:640px) and (orientation:portrait){.hero-media img{object-position:50% 45%}}
+/* ===== W1.4 video ===== */
+.hero-vid{opacity:0;transition:opacity 1.2s var(--ease);filter:saturate(.85) contrast(1.05) brightness(.9)}
+.hero-vid.on{opacity:1}
+@media (max-width:767px){.hero-vid{display:none}}
+.film .ph video{display:block;background:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -822,7 +827,7 @@ body{font-variant-numeric:lining-nums}
 <main id="main">
 <section class="hero" id="top">
  <div class="hero-media">
-  <!-- Videoplass: <video autoplay muted loop playsinline poster="assets/p01-hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video> -->
+  <video class="hero-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/hero.mp4"></video>
   <picture><source media="(max-width:640px) and (orientation:portrait)" srcset="assets/p02-hero-phone.jpg"><img src="assets/p01-hero.jpg" alt="Brudescene med hvite buer, gylne sofaer og en stor krystallkrone" data-en-alt="Wedding stage with white arches, gold sofas and a large crystal chandelier" fetchpriority="high"></picture>
  </div>
  <div class="hero-shade"></div>
@@ -994,20 +999,15 @@ body{font-variant-numeric:lining-nums}
    <div class="films rv-img">
     <figure class="film film-l">
      <div class="ph">
-      <!-- Videoplass, liggende 16:9 (ekte festvideo): <video controls playsinline preload="none" poster="assets/party-poster.jpg"><source src="assets/party.mp4" type="video/mp4"></video> -->
-      <img src="assets/f2-poster.jpg" alt="Selskapssal med runde bord og gylne stoler" data-en-alt="Event hall with round tables and gold chairs" loading="lazy">
+      <video controls muted playsinline preload="none" poster="assets/f2-poster.jpg" aria-label="Film fra et bryllup hos Get2Gether, uten lyd" data-en-aria-label="Film from a wedding at Get2Gether, no sound"><source src="assets/party.mp4" type="video/mp4"></video>
      </div>
-     <span class="film-play" aria-hidden="true"></span>
-     <span class="tag" data-en="Film to come">Film kommer</span>
     </figure>
     <figure class="film film-p">
      <div class="ph">
-      <!-- Videoplass, stående 9:16 (mobilklipp / reel): <video controls playsinline preload="none" poster="assets/reel-poster.jpg"><source src="assets/reel.mp4" type="video/mp4"></video> -->
-      <img src="assets/f3-poster.jpg" alt="Brudescene med hvite buer og blomster" data-en-alt="Wedding stage with white arches and flowers" loading="lazy">
+      <video controls muted playsinline preload="none" poster="assets/f3-poster.jpg" aria-label="Kort klipp fra et indisk bryllup hos Get2Gether, uten lyd" data-en-aria-label="Short clip from an Indian wedding at Get2Gether, no sound"><source src="assets/reel.mp4" type="video/mp4"></video>
      </div>
-     <span class="film-play" aria-hidden="true"></span>
     </figure>
-    <p class="films-c" data-en="Space for films from real celebrations at Get2Gether: one wide film and one upright phone clip. Photos from the venue until the films are ready.">Plass til film fra ekte feiringer hos Get2Gether: én liggende film og ett stående mobilklipp. Bilder fra lokalet til filmene er klare.</p>
+    <p class="films-c" data-en="Real celebrations at Get2Gether: an Eritrean wedding, and an Indian wedding from the entrance to the dinner tables. The films play without sound.">Ekte feiringer hos Get2Gether: et eritreisk bryllup, og et indisk bryllup fra inngangen til middagsbordene. Filmene spilles uten lyd.</p>
    </div>
    <ol class="story rv" style="--d:.12s" aria-label="Historien vår" data-en-aria-label="Our story">
     <li><b>2012</b><div><strong>Triaden</strong><span data-en="Get2Gether starts at Triaden in Lørenskog: weddings, family parties and concerts, from small gatherings to large stage shows.">Get2Gether starter på Triaden i Lørenskog: bryllup, familiefester og konserter, fra små sammenkomster til store sceneshow.</span></div></li>
@@ -1317,6 +1317,9 @@ var hdr=$('.hdr'),prog=$('.prog'),hero=$('.hero'),hm=$('.hero-media'),hc=$('.her
 }requestAnimationFrame(loop)})();
 })();
 
+
+/* W1.4: hero video from 768px up, never with reduced motion; phones keep the photo */
+(function(){var v=document.querySelector('.hero-vid');if(!v)return;var mq=matchMedia('(min-width:768px)');function go(){if(!mq.matches||matchMedia('(prefers-reduced-motion: reduce)').matches||v.dataset.on)return;v.dataset.on=1;v.src=v.dataset.src;v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){})}go();if(mq.addEventListener)mq.addEventListener('change',go);document.addEventListener('visibilitychange',function(){if(!v.dataset.on)return;if(document.hidden)v.pause();else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})})();
 </script>
 </body>
 </html>
