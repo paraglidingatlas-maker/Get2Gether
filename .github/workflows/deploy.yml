@@ -18,6 +18,14 @@ jobs:
           grep -v 'name="robots" content="noindex' index.html > dist/index.html
           printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
           ! grep -q 'noindex' dist/index.html
+      - name: Check which ports the server answers on
+        env:
+          H: ${{ secrets.FTP_SERVER }}
+        run: |
+          for port in 21 22 990; do
+            if timeout 8 bash -c "</dev/tcp/$H/$port" 2>/dev/null; then echo "port $port open"; else echo "port $port closed"; fi
+          done
+          timeout 8 bash -c "exec 3<>/dev/tcp/$H/21; head -c 200 <&3" 2>/dev/null || true
       - name: Upload to ServeTheWorld
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
