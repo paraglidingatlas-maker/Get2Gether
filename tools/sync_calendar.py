@@ -89,6 +89,9 @@ def main():
         with open(OUT) as f:
             site = json.load(f)["dates"]
         print("On the website but not taken in Google:", ", ".join(d for d in site if d not in dates and d >= today.isoformat()) or "none")
+        print("Different hall in Google (website -> Google, largest free hall):",
+              ", ".join(f"{d} {site[d]} -> {dates[d]}" for d in site if d in dates and site[d] != dates[d]) or "none")
+        print("Taken in Google but not on the website:", sum(d not in site for d in dates), "dates")
     except FileNotFoundError:
         pass
     if not CHECKED:
