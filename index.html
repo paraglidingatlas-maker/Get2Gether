@@ -1233,7 +1233,7 @@ var hadLang=/[?&]lang=/.test(location.search);try{hadLang=hadLang||!!localStorag
 var S={day:null,type:'Bryllup',guests:'500–800',pkg:'Komplett',sent:false,hint:false,cookie:false,custom:false,insp:[],filter:'alle',
  langHint:!hadLang&&LANG==='nb'&&!/^(nb|nn|no)\b/i.test(navigator.language||'nb')};
 var TODAY=new Date();TODAY.setHours(0,0,0,0);var CAL={y:TODAY.getFullYear(),m:TODAY.getMonth()};S.hintKey='needDate';
-/* booked dates from the venue's calendars (assets/availability.json, written by tools/sync_calendar.py): 0 = all halls booked, 100/200 = largest free hall */
+/* booked dates from the owner's calendar (assets/availability.json, written by tools/sync_calendar.py): 0 = all halls booked, 100/200 = largest free hall */
 var AVAIL={};function cap(k){return Object.prototype.hasOwnProperty.call(AVAIL,k)?AVAIL[k]:1000}
 var OPTS={type:[['Bryllup','Wedding'],['Mehndi / sangeet','Mehndi / sangeet'],['Firmafest','Corporate event'],['Konsert','Concert'],['Privat selskap','Private party']],
  guests:[['Under 200','Under 200'],['200–500','200–500'],['500–800','500–800'],['800–1 300','800–1,300']],

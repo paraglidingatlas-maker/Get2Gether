@@ -1,6 +1,6 @@
 name: Update booked dates
-# About once an hour: reads the venue's Google calendars and publishes which dates are booked (dates only, no names).
-# Calendar addresses are repository secrets. When dates change, the file is committed and the site is deployed.
+# About once an hour: reads the owner's one Google calendar and publishes which dates are booked (dates only, no names).
+# The calendar address is the repository secret CALENDAR_URL (see tools/owner-calendar.gs). When dates change, the file is committed and the site is deployed.
 on:
   schedule:
     - cron: '23 * * * *'
@@ -21,13 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: pip install -q icalendar==7.3.3 recurring-ical-events==3.10.3
-      - name: Read the calendars
+      - name: Read the calendar
         env:
-          CAL_MAHAL: ${{ secrets.CAL_MAHAL }}
-          CAL_NORDLYS: ${{ secrets.CAL_NORDLYS }}
-          CAL_LOTUS: ${{ secrets.CAL_LOTUS }}
-          CAL_ALL: ${{ secrets.CAL_ALL }}
+          CALENDAR_URL: ${{ secrets.CALENDAR_URL }}
         run: python tools/sync_calendar.py
       - name: Publish if the dates changed
         env:
