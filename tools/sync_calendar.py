@@ -14,9 +14,12 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-# Google's colour number -> hall(s), for example {"11": ["MAHAL"], "7": ["NORDLYS"], "5": ["LOTUS"]}.
-# "" is an event without a colour of its own. While this is empty, nothing is published.
-COLOURS = {}
+# Google's colour number -> hall(s): red (Tomato) = Mahal, blue (Peacock) = Nordlys, yellow (Banana) = Lotus.
+COLOURS = {"11": ["MAHAL"], "7": ["NORDLYS"], "5": ["LOTUS"]}
+
+# False until the Google calendar has been compared with the old site's bookings. While False, the job only reports,
+# and the website keeps the dates taken from the old site's backup of 21 Dec 2026 (assets/availability.json).
+CHECKED = False
 
 HALLS = {"MAHAL": 1000, "NORDLYS": 200, "LOTUS": 100}
 NAMES = {"": "no colour of its own", "1": "Lavender", "2": "Sage", "3": "Grape", "4": "Flamingo", "5": "Banana", "6": "Tangerine",
@@ -81,10 +84,16 @@ def main():
         return 1
     for c, n in Counter(b["colour"] for b in bookings if not b["ignore"]).most_common():
         print(f"Colour {NAMES.get(c, 'custom')} ({c or '-'}): {n} events -> {' + '.join(COLOURS.get(c, [])) or 'whole venue'}")
-    if not COLOURS:
-        print("::notice::Connected, but the colours are not matched to halls yet. The website is unchanged.")
-        return 0
     print(f"Fully booked dates: {sum(v == 0 for v in dates.values())}. Dates with only a smaller hall free: {sum(v > 0 for v in dates.values())}.")
+    try:
+        with open(OUT) as f:
+            site = json.load(f)["dates"]
+        print("On the website but not taken in Google:", ", ".join(d for d in site if d not in dates and d >= today.isoformat()) or "none")
+    except FileNotFoundError:
+        pass
+    if not CHECKED:
+        print("::notice::Connected, but not checked yet. The website is unchanged.")
+        return 0
     with open(OUT, "w") as f:
         json.dump({"dates": dates}, f, indent=0)
         f.write("\n")
