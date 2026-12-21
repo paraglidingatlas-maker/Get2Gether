@@ -1047,11 +1047,12 @@ body{font-variant-numeric:lining-nums}
     <div class="cal-h"><button type="button" class="cal-nav" data-act="calPrev" aria-label="Forrige måned" data-en-aria-label="Previous month">‹</button><b data-cal-title></b><button type="button" class="cal-nav" data-act="calNext" aria-label="Neste måned" data-en-aria-label="Next month">›</button></div>
     <div class="dow" aria-hidden="true" data-en="<span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span>"><span>MA</span><span>TI</span><span>ON</span><span>TO</span><span>FR</span><span>LØ</span><span>SØ</span></div>
     <div class="days" data-days></div>
+    <div class="legend" data-if="hasAvail" hidden data-en="<span><i class='b'></i>Booked</span><span><i class='p'></i>Only smaller halls free</span>"><span><i class="b"></i>Opptatt</span><span><i class="p"></i>Kun mindre saler ledig</span></div>
     <div class="legend" data-en="<span><i class='s'></i>Your choice</span><span>We confirm within 24 hours whether the date is available.</span>"><span><i class="s"></i>Ditt valg</span><span>Vi bekrefter innen 24 timer om datoen er ledig.</span></div>
    </div>
    <div class="form rv" style="--d:.12s">
     <div data-if="showForm" style="display:grid;gap:28px">
-     <div class="sel-d"><span class="lbl" data-en="Selected date">Valgt dato</span><b data-bind="dateLabel">Velg en dato i kalenderen</b></div>
+     <div class="sel-d"><span class="lbl" data-en="Selected date">Valgt dato</span><b data-bind="dateLabel">Velg en dato i kalenderen</b><span class="hint" data-if="showCap" hidden data-bind="capText"></span></div>
      <fieldset><legend class="lbl" data-en="Event">Arrangement</legend><div class="chips" data-group="type"></div></fieldset>
      <fieldset><legend class="lbl" data-en="Number of guests">Antall gjester</legend><div class="chips" data-group="guests"></div></fieldset>
      <fieldset><legend class="lbl" data-en="Package">Pakke</legend><div class="chips" data-group="pkg"></div></fieldset>
@@ -1145,6 +1146,8 @@ var T={galPin:['Scroll for å se','Scroll to explore'],galSwipe:['Dra for å se'
  months:[['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'],['January','February','March','April','May','June','July','August','September','October','November','December']],
  wd:[['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
  needDate:['Velg en dato i kalenderen først.','Please choose a date in the calendar first.'],needContact:['Skriv inn navn og telefon eller e-post.','Please enter your name and a phone number or email.'],needTerms:['Kryss av for at dere godtar bookingvilkårene.','Please tick the box to accept the booking terms.'],guests:[' gjester',' guests'],
+ taken:['Denne datoen er dessverre opptatt. Velg en annen dato i kalenderen.','Sorry, this date is booked. Please choose another date in the calendar.'],
+ capA:['Den største salen er opptatt denne dagen. Vi har plass til inntil ','Our largest hall is booked on this day. We have room for up to '],isTaken:[', opptatt',', booked'],isPart:[', kun mindre saler ledig',', only smaller halls free'],
  custom:['Tilpass','Customise'],save:['Lagre valg','Save choices'],
  inspOn:['Velg som inspirasjon','Choose as inspiration'],inspOff:['Fjern fra valgte','Remove from chosen'],
  inspN:[' oppsett valgt',' looks chosen'],inspN1:[' oppsett valgt',' look chosen'],inspShow:['Viser ','Showing '],inspUnit:[' oppsett',' looks'],
@@ -1230,6 +1233,8 @@ var hadLang=/[?&]lang=/.test(location.search);try{hadLang=hadLang||!!localStorag
 var S={day:null,type:'Bryllup',guests:'500–800',pkg:'Komplett',sent:false,hint:false,cookie:false,custom:false,insp:[],filter:'alle',
  langHint:!hadLang&&LANG==='nb'&&!/^(nb|nn|no)\b/i.test(navigator.language||'nb')};
 var TODAY=new Date();TODAY.setHours(0,0,0,0);var CAL={y:TODAY.getFullYear(),m:TODAY.getMonth()};S.hintKey='needDate';
+/* booked dates from the venue's calendars (assets/availability.json, written by tools/sync_calendar.py): 0 = all halls booked, 100/200 = largest free hall */
+var AVAIL={};function cap(k){return Object.prototype.hasOwnProperty.call(AVAIL,k)?AVAIL[k]:1000}
 var OPTS={type:[['Bryllup','Wedding'],['Mehndi / sangeet','Mehndi / sangeet'],['Firmafest','Corporate event'],['Konsert','Concert'],['Privat selskap','Private party']],
  guests:[['Under 200','Under 200'],['200–500','200–500'],['500–800','500–800'],['800–1 300','800–1,300']],
  pkg:[['Lokale','Venue'],['Komplett','Complete'],['Signatur','Signature']]};
@@ -1238,12 +1243,12 @@ var daysEl=$('[data-days]');
 function ymd(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
 function buildCal(){var first=new Date(CAL.y,CAL.m,1),lead=(first.getDay()+6)%7,dim=new Date(CAL.y,CAL.m+1,0).getDate(),mn=t('months')[CAL.m],h='';
  for(var b=0;b<lead;b++)h+='<span class="blank"></span>';
- for(var n=1;n<=dim;n++){var dt=new Date(CAL.y,CAL.m,n),past=dt<TODAY;h+='<button type="button" data-act="day" data-n="'+ymd(CAL.y,CAL.m,n)+'"'+(past?' disabled':'')+' aria-label="'+(EN()?n+' '+mn+' '+CAL.y:n+'. '+mn+' '+CAL.y)+'">'+n+'</button>'}
+ for(var n=1;n<=dim;n++){var dt=new Date(CAL.y,CAL.m,n),past=dt<TODAY,k=ymd(CAL.y,CAL.m,n),c=past?1000:cap(k);h+='<button type="button" data-act="day" data-n="'+k+'"'+(past||!c?' disabled':'')+(c&&c<1000?' class="pend"':'')+' aria-label="'+(EN()?n+' '+mn+' '+CAL.y:n+'. '+mn+' '+CAL.y)+(c?c<1000?t('isPart'):'':t('isTaken'))+'">'+n+'</button>'}
  daysEl.innerHTML=h;var ct=$('[data-cal-title]');if(ct)ct.textContent=(EN()?mn:mn.charAt(0).toUpperCase()+mn.slice(1))+' '+CAL.y;
  var pv=$('[data-act="calPrev"]');if(pv)pv.disabled=(CAL.y===TODAY.getFullYear()&&CAL.m===TODAY.getMonth());
  $$('.chips[data-group]').forEach(function(c){var g=c.dataset.group;c.innerHTML=OPTS[g].map(function(o){return '<button type="button" data-act="chip" data-group="'+g+'" data-val="'+o[0]+'">'+o[EN()?1:0]+'</button>'}).join('')});}
 buildCal();
-(function(){var q=$('[data-quick-date]');if(!q)return;q.min=ymd(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());q.addEventListener('change',function(){if(!q.value)return;var p=q.value.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);if(d<TODAY)return;S.day=q.value;CAL.y=d.getFullYear();CAL.m=d.getMonth();buildCal();render()})})();
+(function(){var q=$('[data-quick-date]');if(!q)return;q.min=ymd(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());q.addEventListener('change',function(){if(!q.value)return;var p=q.value.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);if(d<TODAY)return;if(cap(q.value)){S.day=q.value;S.hint=false}else{S.day=null;S.hint=true;S.hintKey='taken'}CAL.y=d.getFullYear();CAL.m=d.getMonth();buildCal();render()})})();
 /* inspiration gallery: filter by occasion, pick favourites for the request */
 var tiles=$$('.insp-i'),inspG=$('.insp-g'),inspSt=$('[data-insp-status]'),inspL=$('[data-insp-list]');
 function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -1264,6 +1269,7 @@ function requestText(){var L=EN();var lines=[(L?'Booking request – ':'Bookingf
  lines.push('',(L?'Name: ':'Navn: ')+fval('name'),(L?'Phone: ':'Telefon: ')+fval('phone'),(L?'Email: ':'E-post: ')+fval('email'));
  if(fval('msg'))lines.push('',fval('msg'));
  lines.push('',L?'I accept the booking terms and confirm that I am over 18.':'Jeg godtar bookingvilkårene og bekrefter at jeg er over 18 år.');return lines.join('\n')}
+function capNote(){var c=S.day?cap(S.day):1000;return c<200||(c<1000&&S.guests!=='Under 200')?c:0}
 function checkReq(){if(!S.day)return 'needDate';if(!fval('name')||!(fval('phone')||fval('email')))return 'needContact';if(!fval('terms'))return 'needTerms';return ''}
 function render(){
  $$('[data-act="day"]',daysEl).forEach(function(el){var on=S.day===el.dataset.n;el.classList.toggle('sel',on);el.setAttribute('aria-pressed',on)});
@@ -1272,9 +1278,9 @@ function render(){
   :S.type.toLowerCase()+', '+S.guests+t('guests')+', pakke '+S.pkg;
  tiles.forEach(function(f){var on=S.insp.indexOf(f.dataset.id)>-1,pb=$('.insp-pick',f);f.classList.toggle('sel',on);pb.setAttribute('aria-pressed',on);pb.setAttribute('aria-label',t(on?'inspOff':'inspOn')+': '+inspName(f))});
  if(inspL)inspL.innerHTML=S.insp.map(function(id){var f=$('.insp-i[data-id="'+id+'"]');if(!f)return '';var nm=esc(inspName(f));return '<button type="button" class="on" data-act="insp" data-id="'+id+'" aria-label="'+t('inspOff')+': '+nm+'">'+nm+' <span aria-hidden="true">×</span></button>'}).join('');
- var binds={dateLabel:dateLabel(),summary:summary,hintText:t(S.hintKey||'needDate'),customLabel:t(S.custom?'save':'custom'),inspCount:S.insp.length+t(S.insp.length===1?'inspN1':'inspN')};
+ var binds={dateLabel:dateLabel(),summary:summary,hintText:t(S.hintKey||'needDate'),customLabel:t(S.custom?'save':'custom'),capText:t('capA')+capNote()+t('guests')+'.',inspCount:S.insp.length+t(S.insp.length===1?'inspN1':'inspN')};
  $$('[data-bind]').forEach(function(el){el.textContent=binds[el.dataset.bind]});
- var ifs={showCookie:S.cookie,showCustom:S.custom,showForm:!S.sent,sent:S.sent,showHint:S.hint,hasInsp:S.insp.length>0,langHint:S.langHint};
+ var ifs={showCookie:S.cookie,showCustom:S.custom,showForm:!S.sent,sent:S.sent,showHint:S.hint,showCap:capNote()>0,hasAvail:Object.keys(AVAIL).length>0,hasInsp:S.insp.length>0,langHint:S.langHint};
  $$('[data-if]').forEach(function(el){el.hidden=!ifs[el.dataset.if]});
 }
 window.__g2gLang=function(){buildCal();render();galMode();$$('[data-count]').forEach(function(el){if(el.classList.contains('in')||!io){var v=+el.dataset.count;el.textContent=(el.dataset.pre||'')+v.toLocaleString(EN()?'en-GB':'nb-NO')}})};
@@ -1304,6 +1310,8 @@ D.addEventListener('click',function(e){
 });
 $$('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
 render();
+if(window.fetch)fetch('assets/availability.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.dates)return;AVAIL=j.dates;
+ if(S.day&&!cap(S.day)){S.day=null;S.hint=true;S.hintKey='taken'}buildCal();render()}).catch(function(){});
 /* directions: Apple devices open Apple Maps, everything else Google Maps (its app on Android, the website on computers) */
 if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))$$('[data-dir]').forEach(function(a){a.href='https://maps.apple.com/?daddr='+encodeURIComponent('Økernveien 145, 0580 Oslo')+'&dirflg=d'});
 /* the comparison table becomes a grid on small screens: keep its table semantics */

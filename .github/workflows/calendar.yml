@@ -1,0 +1,44 @@
+name: Update booked dates
+# About once an hour: reads the venue's Google calendars and publishes which dates are booked (dates only, no names).
+# Calendar addresses are repository secrets. When dates change, the file is committed and the site is deployed.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/sync_calendar.py, .github/workflows/calendar.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency: calendar
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -q icalendar==7.3.3 recurring-ical-events==3.10.3
+      - name: Read the calendars
+        env:
+          CAL_MAHAL: ${{ secrets.CAL_MAHAL }}
+          CAL_NORDLYS: ${{ secrets.CAL_NORDLYS }}
+          CAL_LOTUS: ${{ secrets.CAL_LOTUS }}
+          CAL_ALL: ${{ secrets.CAL_ALL }}
+        run: python tools/sync_calendar.py
+      - name: Publish if the dates changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f assets/availability.json ] || exit 0
+          git add assets/availability.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Update booked dates'
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run deploy.yml --ref main

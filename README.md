@@ -14,4 +14,5 @@ Live at https://paraglidingatlas-maker.github.io/Get2Gether/ Add `?lang=en` to t
 ## Structure
 - `index.html` – the whole page (HTML, CSS and JS inline)
 - `assets/` – photos, logo and self-hosted fonts (Cormorant Garamond, Jost – OFL licence)
+- `tools/sync_calendar.py` + `.github/workflows/calendar.yml` – hourly job that writes the booked dates to `assets/availability.json` (dates only, no names)
 - `.nojekyll` – tells GitHub Pages to serve the files as they are
