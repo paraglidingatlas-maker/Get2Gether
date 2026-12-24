@@ -1,18 +1,9 @@
-# Get2Gether – design sample
+# Get2Gether – get2gether.no
 
-Design proposal for get2gether.no (Norwegian + English).
+The website (Norwegian + English). Every push to `main` goes live on https://get2gether.no by itself (`.github/workflows/deploy.yml`).
 
-**This is a review copy, not the live website.**
-- Photos are the venue's own (16 Aug 2026 shoot, plus stills from its event reels), used with the hosts' permission. File names start with the shot-list code (P, I, M, F).
-- Text in [brackets] is still to be filled in.
-- The booking form is a demo and sends nothing.
-- Search engines are told not to index it (`noindex` + `robots.txt`). Remove both only when the real site launches.
-
-## Viewing
-Live at https://paraglidingatlas-maker.github.io/Get2Gether/ Add `?lang=en` to the address to open the English version directly.
-
-## Structure
-- `index.html` – the whole page (HTML, CSS and JS inline)
-- `assets/` – photos, logo and self-hosted fonts (Cormorant Garamond, Jost – OFL licence)
-- `tools/sync_calendar.py` + `.github/workflows/calendar.yml` – hourly job that writes the booked dates to `assets/availability.json` (dates only, no names)
-- `.nojekyll` – tells GitHub Pages to serve the files as they are
+- `index.html`, `assets/site.css`, `assets/site.js` – the page. No build step. Raise the `?v=` number in index.html when the CSS or JS changes.
+- `assets/` – the venue's own photos and films, used with permission, and self-hosted fonts (Libre Caslon Display, Schibsted Grotesk, OFL licence).
+- The request form: `FORM_ON` in site.js is false until the PHP form is installed on the hosting. Until then visitors send their request by WhatsApp or e-mail.
+- `tools/sync_calendar.py` + `.github/workflows/calendar.yml` – hourly job that writes the booked dates to `assets/availability.json` (dates only, no names).
+- This repository's copy at https://paraglidingatlas-maker.github.io/Get2Gether/ is a review copy: `noindex` and `robots.txt` are removed only in the live build.
