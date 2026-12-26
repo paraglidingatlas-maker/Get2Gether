@@ -6,7 +6,8 @@ if (count(get_included_files()) === 1) { http_response_code(404); exit; }
 date_default_timezone_set('Europe/Oslo');
 define('DATA', getenv('G2G_DATA') ?: dirname(__DIR__, 2) . '/g2g-data');
 
-function cfg(): array { static $c = null; if ($c === null) { $f = DATA . '/config.php'; $c = is_file($f) ? require $f : []; } return $c; }
+function cfg(): array { static $c = null; if ($c === null) { $f = DATA . '/config.php'; $c = is_file($f) ? require $f : []; if ($c && !str_starts_with((string)($c['smtp_host'] ?? ''), 'tcp://127.')) $c['smtp_host'] = 'ssl://plesk8.lg.dynavee.net:465'; }   // mail moved from Hostinger to ServeTheWorld 26 Dec 2026
+    return $c; }
 function dirp(string $d): string { $p = DATA . '/' . $d; if (!is_dir($p)) mkdir($p, 0700, true); return $p; }
 function out(int $code, array $j): never { http_response_code($code); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); echo json_encode($j); exit; }
 function line(string $s, int $max): string { return trim(mb_substr(preg_replace('/[\p{Cc}\p{Cf}]+/u', ' ', $s) ?? '', 0, $max)); }
