@@ -17,6 +17,9 @@ from zoneinfo import ZoneInfo
 # Google's colour number -> hall(s): red (Tomato) = Mahal, blue (Peacock) = Nordlys, yellow (Banana) = Lotus.
 COLOURS = {"11": ["MAHAL"], "7": ["NORDLYS"], "5": ["LOTUS"]}
 
+# Hall names since 26 Dec 2026: MAHAL = Royal Banquet, NORDLYS = Celebration Hub. The old words are kept as codes here.
+NEW = {"ROYAL BANQUET": "MAHAL", "CELEBRATION HUB": "NORDLYS"}
+
 # False until the Google calendar has been compared with the old site's bookings. While False, the job only reports,
 # and the website keeps the dates taken from the old site's backup of 21 Dec 2026 (assets/availability.json).
 CHECKED = False
@@ -54,7 +57,7 @@ def build(bookings, today, colours):
     for b in bookings:
         if b["ignore"]:
             continue
-        halls = [h.upper() for h in b["halls"]] or colours.get(b["colour"]) or list(HALLS)
+        halls = [NEW.get(h.upper(), h.upper()) for h in b["halls"]] or colours.get(b["colour"]) or list(HALLS)
         for d in days(b):
             if d >= today:
                 taken.setdefault(d, set()).update(halls)

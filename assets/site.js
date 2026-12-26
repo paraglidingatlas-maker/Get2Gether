@@ -50,7 +50,7 @@ function lab(g, v) { var o = OPT[g].filter(function (x) { return x[0] === v; })[
 function need() { var o = OPT.guests.filter(function (x) { return x[0] === S.guests; })[0]; return o ? o[2] : 0; }
 function bucket(n) { return (OPT.guests.filter(function (o) { return n <= o[2]; })[0] || OPT.guests[5])[0]; }
 function sceneName(k) { var e = $('.verden[data-s="' + k + '"] h3'); return e ? e.textContent : k; }
-var ROOM = { Lotus: 100, Nordlys: 200, Mahal: 1100 };
+var ROOM = { Lotus: 100, 'Celebration Hub': 200, 'Royal Banquet': 1100 };
 
 /* ---------- dates ----------
    assets/availability.json holds booked dates only: 0 = every hall booked, 100 or 200 = largest hall still free.
@@ -70,7 +70,7 @@ function fits(k, n) { var c = cap(k); return n ? c >= Math.min(n, 1300) : c >= 1
 function verdict(k) {
   if (!k) return { t: '', s: '' };
   if (!AVAIL) return { t: tt('Vi sjekker datoen for dere og svarer innen 24 timer.', 'We’ll check the date for you and reply within 24 hours.'), s: 'ask' };
-  var c = cap(k), n = need() || (S.hall === 'Mahal' ? 1100 : 0);
+  var c = cap(k), n = need() || (S.hall === 'Royal Banquet' ? 1100 : 0);
   if (c === 0) return { t: tt('Datoen er opptatt.', 'This date is booked.'), s: 'full' };
   if (c < 1300 && n > c) return { t: tt('Den store salen står som opptatt denne dagen. Send gjerne likevel, så dobbeltsjekker vi.', 'The big hall is listed as booked on this day. Send your request anyway and we’ll double-check.'), s: 'full' };
   if (c < 1300) return { t: tt('Det ser ledig ut for inntil ', 'It looks free for up to ') + c + tt(' gjester. Den store salen står som opptatt.', ' guests. The big hall is listed as booked.'), s: 'part' };
@@ -127,7 +127,7 @@ function render() {
   ['type', 'guests', 'pkg', 'visit'].forEach(chips);
   var p = picks(); show('picks', p.length > 0);
   $('[data-picks]').innerHTML = p.map(function (x) { return '<button type="button" data-act="drop" data-g="' + x[0] + '" data-v="' + x[1] + '" aria-pressed="true" aria-label="' + tt('Fjern ', 'Remove ') + x[2] + '">' + x[2] + '</button>'; }).join('');
-  $$('[data-velg]').forEach(function (b) {   // "Velg Mahal" turns into "Mahal er valgt", and the way to the form appears beside it
+  $$('[data-velg]').forEach(function (b) {   // "Velg Royal Banquet" turns into "Royal Banquet er valgt", and the way to the form appears beside it
     var g = b.dataset.velg, v = b.dataset.v, on = S[g] === v, name = g === 'pkg' ? lab('pkg', v) : v;
     b.setAttribute('aria-pressed', on);
     b.textContent = g === 'scene' ? (on ? tt('Med i forespørselen', 'In your request') : tt('Ta med i forespørselen', 'Add to my request')) : on ? name + tt(' er valgt', ' chosen') : tt('Velg ', 'Choose ') + name;
@@ -210,7 +210,7 @@ D.addEventListener('keydown', function (e) {
 
 /* ---------- guest slider ---------- */
 var range = $('#g-range');
-function hallFor(n) { return n <= 100 ? 'Lotus' : n <= 200 ? 'Nordlys' : n <= 1100 ? 'Mahal' : ''; }
+function hallFor(n) { return n <= 100 ? 'Lotus' : n <= 200 ? 'Celebration Hub' : n <= 1100 ? 'Royal Banquet' : ''; }
 function guests() {
   var n = +range.value, h = hallFor(n); $('[data-gn]').textContent = num(n); range.setAttribute('aria-valuetext', num(n) + tt(' gjester', ' guests'));
   range.style.setProperty('--f', (n - 20) / 1280);

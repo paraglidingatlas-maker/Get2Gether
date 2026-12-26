@@ -19,7 +19,7 @@ function doGet() {
       start: show(e.getStartTime()),
       end: show(e.getEndTime()),
       colour: String(e.getColor() || ''),
-      halls: ['mahal', 'nordlys', 'lotus'].filter(function (h) { return title.indexOf(h) > -1; }),
+      halls: ['mahal', 'nordlys', 'lotus', 'royal banquet', 'celebration hub'].filter(function (h) { return title.indexOf(h) > -1; }),
       ignore: /(^|[^a-zæøå])(visning|viewing|befaring|avlyst|kansellert|cancelled|canceled)([^a-zæøå]|$)/.test(title)
     };
   });
