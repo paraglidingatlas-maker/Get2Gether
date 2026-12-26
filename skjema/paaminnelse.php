@@ -6,7 +6,8 @@ if (PHP_SAPI !== 'cli' && !hash_equals((string)(cfg()['cron_key'] ?? random_byte
 $n = [0, 0, 0];
 foreach (glob(DATA . '/requests/*.json') ?: [] as $f) {
     $r = json_decode((string)file_get_contents($f), true); if (!is_array($r)) continue;
-    if ($r['ts'] < time() - 365 * 86400) { unlink($f); $n[2]++; continue; }   // privacy page: 12 months without a booking
+    $keep = $r['status'] === 'booked' ? strtotime(($r['day'] ?: date('Y-m-d', $r['ts'])) . ' +3 years') : $r['ts'] + 365 * 86400;   // privacy page: booked = event + 3 years
+    if ($keep < time()) { unlink($f); $n[2]++; continue; }   // privacy page: 12 months without a booking
     if ($r['status'] === 'mail_failed') { if (owner_mail($r)) { $r['status'] = 'new'; save($r); $n[0]++; } continue; }
     if ($r['status'] === 'new' && !$r['reminded'] && $r['ts'] < time() - 20 * 3600 && owner_mail($r, 'Denne forespørselen er snart 24 timer gammel og ikke merket som besvart.')) { $r['reminded'] = true; save($r); $n[1]++; }
 }
