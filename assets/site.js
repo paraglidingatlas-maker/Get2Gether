@@ -9,7 +9,7 @@ var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var WIDE = matchMedia('(min-width:900px) and (min-height:560px)');        // the computer layout; the same line stands in site.css
 var GO = matchMedia('(prefers-reduced-motion:no-preference) and (min-height:560px),(prefers-reduced-motion:no-preference) and (min-height:480px) and (max-width:599px)');   // pinned scenes and moving pictures
 var LIVE = /(^|\.)get2gether\.no$/.test(location.hostname);   // the form and the counter only call the server on the real site
-var FORM_ON = false;   // true once the PHP form in skjema/ is installed; until then the visitor sends the text by WhatsApp or e-mail
+var FORM_ON = true;   // on since 26 Dec 2026. false = the visitor sends the text by WhatsApp or e-mail instead
 var FORM_URL = 'skjema/send.php', COUNT_URL = 'skjema/teller.php';
 var MAIL = 'booking@get2gether.no', WA = 'https://wa.me/4798888878';
 

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 if (PHP_SAPI !== 'cli' && !hash_equals((string)(cfg()['cron_key'] ?? random_bytes(8)), (string)($_GET['k'] ?? ''))) { http_response_code(404); exit; }
+foreach (glob(DATA . '/limit/*') ?: [] as $f) if (filemtime($f) < time() - 3600) @unlink($f);
 $n = [0, 0, 0];
 foreach (glob(DATA . '/requests/*.json') ?: [] as $f) {
     $r = json_decode((string)file_get_contents($f), true); if (!is_array($r)) continue;
