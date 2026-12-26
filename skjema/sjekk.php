@@ -1,15 +1,26 @@
 <?php
-// Temporary: checks the mailbox sign-in without sending anything. Only answers with the right key. Remove when the form works.
+// Temporary: shows in plain words whether the mailbox sign-in works. Sends no e-mail, never shows the password. Remove when the form works.
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals('961bade61f45fc0f2f94659960f850dc6210113dbc3cc30f6fe0164a436fcc67', hash('sha256', (string)($_POST['k'] ?? '')))) { http_response_code(404); exit; }
-$c = cfg(); $p = (string)($c['smtp_pass'] ?? '');
-$r = ['password_file' => is_file(DATA . '/password.txt'), 'password_filled_in' => $p !== '', 'several_lines' => str_contains($p, "\n"), 'space_inside' => str_contains($p, ' ')];
-if ($p === '') out(200, $r + ['stopped_at' => 'password missing']);
-$s = @stream_socket_client($c['smtp_host'], $no, $err, 10);
-if (!$s) out(200, $r + ['stopped_at' => 'connect', 'error' => $no]);
+if (!hash_equals('30f340759d1f34c68c1031f3b93e2b2247ab6312d56136d0ca2a45edaaee0d94', hash('sha256', (string)($_GET['k'] ?? '')))) { http_response_code(404); exit; }
+header('Cache-Control: no-store'); header('X-Robots-Tag: noindex'); header('Referrer-Policy: no-referrer');
+function show(bool $ok, string $head, string $text): never {
+    echo '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mailbox check</title><style>body{font:20px/1.5 system-ui,sans-serif;background:#0E0B0A;color:#F6F1E8;padding:40px 22px;max-width:620px;margin:auto}h1{color:' . ($ok ? '#8FD19E' : '#F2A48F') . '}a{color:#E2CDA6}</style><h1>' . $head . '</h1><p>' . $text . '</p><p><a href="">Check again</a></p><p><small>Checked ' . date('H:i:s') . '</small></p></html>'; exit;
+}
+// at most 12 tries an hour, so the mailbox is not locked by too many wrong passwords
+$f = dirp('limit') . '/sjekk-' . date('YmdH'); $n = is_file($f) ? (int)file_get_contents($f) : 0;
+if ($n >= 12) show(false, 'Please wait an hour', 'Too many checks in a short time.'); file_put_contents($f, (string)($n + 1), LOCK_EX);
+$c = cfg(); $p = (string)($c['smtp_pass'] ?? ''); $raw = (string)@file_get_contents(DATA . '/password.txt');
+if (trim($raw) === '' || $p === '') show(false, 'No password in the file', 'The file password.txt is empty or missing.');
+$hint = '';
+if (preg_match('/\R\s*\S/', trim($raw))) $hint = ' The file has more than one line. It must hold only the password.';
+elseif (preg_match('/[^\x21-\x7E]/', trim($raw))) $hint = ' The file has a space or an unusual character in it. Check that it holds only the password.';
+$age = ' The file was last changed ' . date('j M \a\t H:i', (int)@filemtime(DATA . '/password.txt')) . '.';
+$s = @stream_socket_client($c['smtp_host'], $no, $err, 10); if (!$s) show(false, 'No contact with the mail server', 'Try again in a few minutes.');
 stream_set_timeout($s, 10);
 $read = function () use ($s): int { do { $l = fgets($s, 1024); if ($l === false) return 0; } while (isset($l[3]) && $l[3] === '-'); return (int)$l; };
 $say = function (string $x) use ($s, $read): int { fwrite($s, $x . "\r\n"); return $read(); };
-$r['greeting'] = $read(); $r['hello'] = $say('EHLO get2gether.no'); $r['login'] = $say('AUTH LOGIN'); $r['user'] = $say(base64_encode($c['smtp_user'])); $r['password'] = $say(base64_encode($p));
-@fwrite($s, "QUIT\r\n"); out(200, $r);
+$read(); $say('EHLO get2gether.no'); $say('AUTH LOGIN'); $say(base64_encode($c['smtp_user'])); $r = $say(base64_encode($p)); @fwrite($s, "QUIT\r\n");
+if ($r === 235) show(true, 'The password works', 'Go back to the chat and write "done".' . $age);
+if ($r === 535) show(false, 'Wrong password', 'The mail server does not accept this password for ' . $c['smtp_user'] . '.' . $hint . $age);
+show(false, 'The mail server gave another answer', "Code $r. Tell Claude this number." . $hint);
