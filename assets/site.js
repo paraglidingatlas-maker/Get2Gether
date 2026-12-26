@@ -42,7 +42,7 @@ function applyLang(l, save) {
 var S = { mode: 'date', day: '', type: '', guests: '', hall: '', pkg: '', scene: '', det: [], visit: [], wait: false, find: 'sat', state: 'form', text: '' };
 var OPT = {
   type: [['Bryllup', 'Wedding'], ['Mehndi / henna', 'Mehndi / henna'], ['Konsert / kultur', 'Concert / culture'], ['Firmafest', 'Company or club'], ['Privat selskap', 'Family party']],
-  guests: [['Opptil 100', 'Up to 100', 100], ['100–200', '100–200', 200], ['200–500', '200–500', 500], ['500–800', '500–800', 800], ['800–1 100', '800–1,100', 1100], ['Over 1 100', 'Over 1,100', 1300]],
+  guests: [['Opptil 100', 'Up to 100', 100], ['100–200', '100–200', 200], ['200–400', '200–400', 400], ['400–800', '400–800', 800], ['800–1 100', '800–1,100', 1100], ['Over 1 100', 'Over 1,100', 1300]],
   pkg: [['Lokale', 'Venue'], ['Komplett', 'Complete'], ['Signatur', 'Signature'], ['Vet ikke ennå', 'Not sure yet']],
   visit: [['Hverdag på dagen', 'Weekday, daytime'], ['Hverdag på kvelden', 'Weekday evening'], ['Helg', 'Weekend']]
 };
@@ -50,10 +50,10 @@ function lab(g, v) { var o = OPT[g].filter(function (x) { return x[0] === v; })[
 function need() { var o = OPT.guests.filter(function (x) { return x[0] === S.guests; })[0]; return o ? o[2] : 0; }
 function bucket(n) { return (OPT.guests.filter(function (o) { return n <= o[2]; })[0] || OPT.guests[5])[0]; }
 function sceneName(k) { var e = $('.verden[data-s="' + k + '"] h3'); return e ? e.textContent : k; }
-var ROOM = { Lotus: 100, 'Celebration Hub': 200, 'Royal Banquet': 1100 };
+var ROOM = { Lotus: 100, 'Celebration Hub': 400, 'Royal Banquet': 1100 };
 
 /* ---------- dates ----------
-   assets/availability.json holds booked dates only: 0 = every hall booked, 100 or 200 = largest hall still free.
+   assets/availability.json holds booked dates only: 0 = every hall booked, 100 or 400 = largest hall still free.
    Old bookings without a named hall were counted as the big hall, so "big hall booked" is said with care. */
 var AVAIL = null;
 var MONTHS = { nb: 'januar februar mars april mai juni juli august september oktober november desember'.split(' '), en: 'January February March April May June July August September October November December'.split(' ') };
@@ -210,7 +210,7 @@ D.addEventListener('keydown', function (e) {
 
 /* ---------- guest slider ---------- */
 var range = $('#g-range');
-function hallFor(n) { return n <= 100 ? 'Lotus' : n <= 200 ? 'Celebration Hub' : n <= 1100 ? 'Royal Banquet' : ''; }
+function hallFor(n) { return n <= 100 ? 'Lotus' : n <= 400 ? 'Celebration Hub' : n <= 1100 ? 'Royal Banquet' : ''; }
 function guests() {
   var n = +range.value, h = hallFor(n); $('[data-gn]').textContent = num(n); range.setAttribute('aria-valuetext', num(n) + tt(' gjester', ' guests'));
   range.style.setProperty('--f', (n - 20) / 1280);

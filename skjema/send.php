@@ -23,7 +23,7 @@ $r = ['id' => date('Ymd') . '-' . bin2hex(random_bytes(6)), 'at' => date('Y-m-d 
     'day' => preg_match('/^(\d{4})-(\d\d)-(\d\d)$/', $g('day', 10), $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]) && $m[0] >= date('Y-m-d') ? $m[0] : '',
     'wait' => ($in['wait'] ?? false) === true,
     'type' => $pick($g('type', 40), ['Bryllup', 'Mehndi / henna', 'Konsert / kultur', 'Firmafest', 'Privat selskap']),
-    'guests' => $pick($g('guests', 20), ['Opptil 100', '100–200', '200–500', '500–800', '800–1 100', 'Over 1 100']),
+    'guests' => $pick($g('guests', 20), ['Opptil 100', '100–200', '200–400', '400–800', '800–1 100', 'Over 1 100']),
     'hall' => $pick($g('hall', 20), ['Royal Banquet', 'Celebration Hub', 'Lotus']), 'pkg' => $pick($g('pkg', 20), ['Lokale', 'Komplett', 'Signatur', 'Vet ikke ennå']),
     'scene' => $pick($g('scene', 10), ['elfenben', 'krystall', 'roser', 'mehndi', 'mesob']), 'det' => $many('det', ['hjerte', 'marigold', 'krystall', 'frukt', 'tak', 'kake']),
     'visit' => $many('visit', ['Hverdag på dagen', 'Hverdag på kvelden', 'Helg']),

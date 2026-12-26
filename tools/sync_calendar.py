@@ -7,7 +7,7 @@ The run log and this repository are public: never print the address.
 Which hall a booking uses: a hall name in the title, otherwise the colour, otherwise the whole venue.
 
 Output: {"dates": {"2027-06-12": 0, "2027-06-19": 200}}
-  0 = every hall is booked; 200 / 100 = largest hall still free. Dates with Mahal free are left out.
+  0 = every hall is booked; 400 / 100 = largest hall still free. Dates with Mahal free are left out.
 """
 import json, os, sys, urllib.error, urllib.request
 from collections import Counter
@@ -24,7 +24,7 @@ NEW = {"ROYAL BANQUET": "MAHAL", "CELEBRATION HUB": "NORDLYS"}
 # and the website keeps the dates taken from the old site's backup of 21 Dec 2026 (assets/availability.json).
 CHECKED = False
 
-HALLS = {"MAHAL": 1000, "NORDLYS": 200, "LOTUS": 100}
+HALLS = {"MAHAL": 1000, "NORDLYS": 400, "LOTUS": 100}
 NAMES = {"": "no colour of its own", "1": "Lavender", "2": "Sage", "3": "Grape", "4": "Flamingo", "5": "Banana", "6": "Tangerine",
          "7": "Peacock", "8": "Graphite", "9": "Blueberry", "10": "Basil", "11": "Tomato"}
 NIGHT_ENDS = 8  # a party that ends before 08:00 does not block the next day

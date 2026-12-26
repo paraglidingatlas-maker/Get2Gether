@@ -62,7 +62,7 @@ if ($act === 'login' && $acc) {
 
 $ST = ['new' => tt('Venter på svar', 'Waiting for an answer'), 'answered' => tt('Besvart', 'Answered'), 'booked' => tt('Booket / reservert', 'Booked / reserved'), 'confirmed' => tt('Bekreftet', 'Confirmed'), 'closed' => tt('Ikke noe av', 'Not going ahead')];
 $TYPES = ['Bryllup' => 'Wedding', 'Mehndi / henna' => 'Mehndi / henna', 'Konsert / kultur' => 'Concert / culture', 'Firmafest' => 'Company party', 'Privat selskap' => 'Private party'];
-$GUESTS = ['Opptil 100', '100–200', '200–500', '500–800', '800–1 100', 'Over 1 100']; $HALLS = ['Royal Banquet', 'Celebration Hub', 'Lotus'];
+$GUESTS = ['Opptil 100', '100–200', '200–400', '400–800', '800–1 100', 'Over 1 100']; $HALLS = ['Royal Banquet', 'Celebration Hub', 'Lotus'];
 $SRC = ['web' => tt('Nettsiden', 'Website'), 'phone' => tt('Telefon', 'Phone'), 'whatsapp' => 'WhatsApp', 'other' => tt('Annet', 'Other')];
 $st = fn(array $r): string => isset($ST[$r['status']]) ? $r['status'] : 'new';   // mail_failed counts as waiting
 function isday(string $d): bool { return (bool)preg_match('/^(\d{4})-(\d\d)-(\d\d)$/', $d, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]); }
