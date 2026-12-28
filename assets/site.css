@@ -213,16 +213,22 @@ html:not(.go) .lag.to{display:none}
 .mode button,.seg button{min-height:52px;padding:6px 10px;font-weight:500}
 .seg{grid-template-columns:repeat(3,1fr);margin:10px 0}.seg button{min-height:46px;font-size:15px}.seg button+button{border-left:1px solid #1a131059}
 .bk :is(.mode,.seg,.chips,.find-l,.days) button[aria-pressed=true]{background:var(--blekk);color:var(--krem)}
+.haller{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:22px;border-bottom:1px solid #1a131059}
+.haller button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:84px;padding:6px 8px 14px 0;text-align:left;color:var(--brun);transition:color .25s}
+.haller b{font:400 clamp(21px,6vw,27px)/1.02 var(--serif)}.haller span{font-size:14px;line-height:1.25}
+.haller button::after{content:"";position:absolute;left:0;right:12px;bottom:-1px;height:3px;background:var(--okse);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ro)}
+.haller button:hover,.haller [aria-pressed=true]{color:var(--blekk)}.haller [aria-pressed=true]::after{transform:none}.haller button:last-child span{color:var(--okse)}
+.snart{padding:34px 24px 26px;background:linear-gradient(100deg,#c79c58,#e3c386 62%,#f0d8a4)}.snart h3{font:400 38px/1.05 var(--serif)}.snart p{margin:12px 0 10px;max-width:36ch}
+.alts .bytt{border-color:var(--okse);color:var(--okse)}.tall em{font:500 14px/1 var(--sans);white-space:nowrap}
 .cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .cal-h b{font:400 32px/1 var(--serif)}.cal-h button{width:46px;height:46px;font:400 30px/1 var(--serif);border:1px solid #1a131073}.cal-h button:disabled{opacity:.3;cursor:default}
 .dow,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.dow{font-size:14px;color:var(--brun)}
 .days button{position:relative;height:44px;font-size:18px}
 .days button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--blekk)}
 .days button:disabled{color:#8d8276;cursor:default}
-.days .p::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#a06a12}
-.days .b{color:#6d6156;text-decoration:line-through}.days button[aria-pressed=true]::after{background:var(--led)}
+.days .b{color:#6d6156;text-decoration:line-through}
 .legend{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;font-size:15px;color:var(--brun)}.legend>span{display:inline-flex;align-items:center;gap:8px}
-.lp{width:7px;height:7px;border-radius:50%;background:#a06a12}.lb{width:16px;height:2px;background:#6d6156}
+.lb{width:16px;height:2px;background:#6d6156}
 .err-d:not(:empty){margin:0 0 14px;padding:12px 14px;border:1px solid #a3121f}
 .find{margin-top:12px}.find-h{font:400 24px/1.15 var(--serif)}
 .find-l,.alts,.chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -355,7 +361,7 @@ legend,.mine p{padding:0;margin-bottom:8px;font-weight:500}
  .faq summary{min-height:56px;font-size:18px}
  .bk{padding:clamp(90px,13vh,150px) var(--m) 100px}.bk-hd h2{font-size:clamp(72px,8.4vw,156px)}.bk-hd p{font-size:19px;margin-top:22px}
  .bk-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(40px,6vw,110px);margin-top:44px;align-items:start}.mode{grid-column:1/-1}.mode button{min-height:62px;font-size:19px}
- .days button{height:clamp(46px,3.6vw,58px)}.bk-r{gap:26px}.find-l button,.alts button,.chips button{padding:0 16px;font-size:16px}.pick{border-top:0;padding-top:0}.pick b{font-size:clamp(36px,3.2vw,56px)}.cal-h b{font-size:38px}
+ .days button{height:clamp(46px,3.6vw,58px)}.bk-r{gap:26px}.find-l button,.alts button,.chips button{padding:0 16px;font-size:16px}.pick{border-top:0;padding-top:0}.pick b{font-size:clamp(36px,3.2vw,56px)}.cal-h b{font-size:38px}.haller{grid-template-columns:1.12fr 1.24fr .8fr}.haller b{font-size:clamp(22px,1.85vw,34px);white-space:nowrap}.haller span{font-size:15px}.haller{margin-bottom:28px}.snart{padding:54px 40px 44px}
  .flds{gap:20px 28px}
  .ut{min-height:var(--sv);display:flex;flex-direction:column;justify-content:flex-end}.ut img{inset:0;height:100%;object-position:50% 14%}
  .ut::before{background:linear-gradient(#08060500 42%,#080605f0 82%)}

@@ -24,7 +24,7 @@ $r = ['id' => date('Ymd') . '-' . bin2hex(random_bytes(6)), 'at' => date('Y-m-d 
     'wait' => ($in['wait'] ?? false) === true,
     'type' => $pick($g('type', 40), ['Bryllup', 'Mehndi / henna', 'Konsert / kultur', 'Firmafest', 'Privat selskap']),
     'guests' => $pick($g('guests', 20), ['Opptil 100', '100–200', '200–400', '400–800', '800–1 100', 'Over 1 100']),
-    'hall' => $pick($g('hall', 20), ['Royal Banquet', 'Celebration Hub', 'Lotus']), 'pkg' => $pick($g('pkg', 20), ['Lokale', 'Komplett', 'Signatur', 'Vet ikke ennå']),
+    'hall' => $pick($g('hall', 20), HALLS), 'pkg' => $pick($g('pkg', 20), ['Lokale', 'Komplett', 'Signatur', 'Vet ikke ennå']),
     'scene' => $pick($g('scene', 10), ['elfenben', 'krystall', 'roser', 'mehndi', 'mesob']), 'det' => $many('det', ['hjerte', 'marigold', 'krystall', 'frukt', 'tak', 'kake']),
     'visit' => $many('visit', ['Hverdag på dagen', 'Hverdag på kvelden', 'Helg']),
     'name' => $g('name', 100), 'phone' => $g('phone', 30), 'email' => $g('email', 150),
