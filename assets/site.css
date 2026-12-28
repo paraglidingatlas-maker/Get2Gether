@@ -226,9 +226,11 @@ html:not(.go) .lag.to{display:none}
 .days button{position:relative;height:44px;font-size:18px}
 .days button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--blekk)}
 .days button:disabled{color:#8d8276;cursor:default}
-.days .b{color:#6d6156;text-decoration:line-through}
+.bk .days{gap:3px}.days .f{background:#d5e4c8}.days .r{background:#1f5fa8;color:#fff}.days .b{background:#c22026;color:#fff;text-decoration:line-through}
+.bk .days button[aria-pressed=true]{outline:3px solid var(--blekk);outline-offset:1px;z-index:1;font-weight:700}.bk .days :is(.r,.b)[aria-pressed=true]{color:#fff}.bk .days .f[aria-pressed=true]{background:#d5e4c8;color:var(--blekk)}.bk .days .r[aria-pressed=true]{background:#1f5fa8}.bk .days .b[aria-pressed=true]{background:#c22026}
+.pick .free{color:#2f5c1e}.pick .held{color:#1a4f8c}.pick .full{color:#a3121f}
 .legend{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;font-size:15px;color:var(--brun)}.legend>span{display:inline-flex;align-items:center;gap:8px}
-.lb{width:16px;height:2px;background:#6d6156}
+.lf,.lr,.lb{width:18px;height:18px;background:#d5e4c8}.lr{background:#1f5fa8}.lb{background:#c22026}
 .err-d:not(:empty){margin:0 0 14px;padding:12px 14px;border:1px solid #a3121f}
 .find{margin-top:12px}.find-h{font:400 24px/1.15 var(--serif)}
 .find-l,.alts,.chips{display:flex;flex-wrap:wrap;gap:8px}

@@ -56,7 +56,7 @@ function hall() { return S.hall || 'Royal Banquet'; }   // the calendar on scree
 
 /* ---------- dates ----------
    Each hall has its own calendar. skjema/datoer.php gives the confirmed dates for each hall, and never names. */
-var AVAIL = null;
+var AVAIL = null, HELD = {};   // confirmed and reserved dates
 var MONTHS = { nb: 'januar februar mars april mai juni juli august september oktober november desember'.split(' '), en: 'January February March April May June July August September October November December'.split(' ') };
 var DAYS = { nb: 'søndag mandag tirsdag onsdag torsdag fredag lørdag'.split(' '), en: 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ') };
 var NOW = new Date(); NOW.setHours(0, 0, 0, 0);
@@ -72,26 +72,28 @@ function short(k) { var d = day(k), m = MONTHS[LANG][d.getMonth()], w = DAYS[LAN
 function verdict(k) {
   if (!k) return { t: '', s: '' };
   if (!AVAIL) return { t: tt('Vi sjekker datoen for dere og svarer innen 24 timer.', 'We’ll check the date for you and reply within 24 hours.'), s: 'ask' };
+  if (held(k)) return { t: tt('Datoen er reservert, men ikke bekreftet. Send gjerne en forespørsel, så gir vi beskjed.', 'This date is reserved, but not confirmed. You are welcome to send a request, and we’ll let you know.'), s: 'held' };
   if (both()) return full(k) ? { t: tt('Dere trenger begge salene, og minst én er opptatt denne dagen.', 'You need both halls, and at least one is booked on this date.'), s: 'full' } : { t: tt('Begge salene ser ledige ut. Vi bekrefter innen 24 timer.', 'Both halls look free. We’ll confirm within 24 hours.'), s: 'free' };
   if (taken(k)) return { t: hall() + tt(' er opptatt denne dagen.', ' is booked on this date.'), s: 'full' };
   return { t: hall() + tt(' ser ledig ut. Vi bekrefter innen 24 timer.', ' looks free. We’ll confirm within 24 hours.'), s: 'free' };
 }
 function other(k) {   // the other hall, when it is free on the same date and big enough
-  var o = hall() === 'Royal Banquet' ? 'Celebration Hub' : 'Royal Banquet'; return !both() && !taken(k, o) && need() <= ROOM[o] ? o : '';
+  var o = hall() === 'Royal Banquet' ? 'Celebration Hub' : 'Royal Banquet'; return !both() && !taken(k, o) && (HELD[o] || []).indexOf(k) < 0 && need() <= ROOM[o] ? o : '';
 }
+function held(k) { function h(x) { return (HELD[x] || []).indexOf(k) > -1; } return !full(k) && (both() ? h('Royal Banquet') || h('Celebration Hub') : h(hall())); }
 function kind(d) { d = d.getDay(); return d === 6 ? 'sat' : d === 5 || d === 0 ? 'fs' : 'wk'; }
 function near(k) {   // up to three dates of the same kind closest to the one that is taken
   var b = day(k), w = kind(b), out = [];
-  for (var i = 1; i < 120 && out.length < 3; i++) [-i, i].forEach(function (o) { var d = new Date(b); d.setDate(d.getDate() + o); if (out.length < 3 && d > NOW && kind(d) === w && !full(key(d))) out.push(key(d)); });
+  for (var i = 1; i < 120 && out.length < 3; i++) [-i, i].forEach(function (o) { var d = new Date(b); d.setDate(d.getDate() + o); if (out.length < 3 && d > NOW && kind(d) === w && !full(key(d)) && !held(key(d))) out.push(key(d)); });
   return out.sort();
 }
 function buildCal() {
   var first = new Date(CAL.y, CAL.m, 1), lead = (first.getDay() + 6) % 7, len = new Date(CAL.y, CAL.m + 1, 0).getDate(), h = '';
   for (var b = 0; b < lead; b++) h += '<span></span>';
   for (var n = 1; n <= len; n++) {
-    var d = new Date(CAL.y, CAL.m, n), k = key(d), past = d <= NOW, c = !past && full(k);
-    h += '<button type="button" data-act="day" data-k="' + k + '"' + (past ? ' disabled' : ' aria-pressed="' + (S.day === k) + '"') + (c ? ' class="b"' : '') +
-      ' aria-label="' + long(k) + (c ? tt(', opptatt', ', booked') : '') + '">' + n + '</button>';
+    var d = new Date(CAL.y, CAL.m, n), k = key(d), past = d <= NOW, c = !past && full(k), r = !past && !c && held(k);
+    h += '<button type="button" data-act="day" data-k="' + k + '"' + (past ? ' disabled' : ' aria-pressed="' + (S.day === k) + '"') + (c ? ' class="b"' : r ? ' class="r"' : past || !AVAIL ? '' : ' class="f"') +
+      ' aria-label="' + long(k) + (c ? tt(', opptatt', ', booked') : r ? tt(', reservert', ', reserved') : past || !AVAIL ? '' : tt(', ledig', ', available')) + '">' + n + '</button>';
   }
   $('[data-days]').innerHTML = h;
   $('[data-cal-t]').textContent = tt(up(MONTHS.nb[CAL.m]), MONTHS.en[CAL.m]) + ' ' + CAL.y;
@@ -99,7 +101,7 @@ function buildCal() {
 }
 function buildFind() {
   var d = new Date(Math.max(new Date(CAL.y, CAL.m, 1), NOW.getTime() + 864e5)), out = [], from = MONTHS[LANG][d.getMonth()];
-  for (var i = 0; i < 400 && out.length < 6; i++) { if (kind(d) === S.find && !full(key(d))) out.push(key(d)); d.setDate(d.getDate() + 1); }
+  for (var i = 0; i < 400 && out.length < 6; i++) { if (kind(d) === S.find && !full(key(d)) && !held(key(d))) out.push(key(d)); d.setDate(d.getDate() + 1); }
   $('[data-find-h]').textContent = (both() ? tt('Begge salene ser ledige ut fra ', 'Both halls look free from ') : hall() + tt(' ser ledig ut fra ', ' looks free from ')) + (out[0] ? MONTHS[LANG][day(out[0]).getMonth()] : from);
   $('[data-find]').innerHTML = out.map(function (k) { return '<button type="button" data-act="day" data-jump data-k="' + k + '" aria-pressed="' + (S.day === k) + '">' + short(k) + '</button>'; }).join('');
   $$('[data-act=find]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === S.find); });
@@ -122,15 +124,15 @@ function render() {
   show('date', date); show('visit', !date); show('known', !!AVAIL); show('unknown', AVAIL === false);
   show('soon', soon); show('open', !soon); show('find', !soon && !!AVAIL);
   $$('.haller [data-act=hall]').forEach(function (b) { b.setAttribute('aria-pressed', soon ? b.dataset.v === 'Lotus' : b.dataset.v === hall()); });
-  $('[data-legend]').textContent = both() ? tt('Minst én sal er opptatt', 'At least one hall is booked') : tt('Opptatt i ', 'Booked in ') + hall();
+  $('[data-day-s]').className = v.s;
   $$('[data-act=mode]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === S.mode); });
   $('[data-bk-h]').textContent = date ? tt('Neste feiring er deres.', 'The next celebration is yours.') : tt('Kom på visning.', 'Book a viewing.');
   $('[data-bk-p]').textContent = date ? tt('Fortell oss når og hva dere feirer. Uforpliktende. Svar innen 24 timer.', 'Tell us when and what you are celebrating. No obligation. A reply within 24 hours.') : tt('Fortell oss når det passer å se salene. Uforpliktende. Svar innen 24 timer.', 'Tell us when you would like to see the halls. No obligation. A reply within 24 hours.');
   $('[data-day-l]').textContent = S.day ? up(long(S.day)) : tt('Ingen dato valgt ennå', 'No date chosen yet');
   $('[data-day-s]').textContent = v.t;
-  var o = v.s === 'full' && other(S.day);
-  $('[data-alts]').innerHTML = (o ? '<button type="button" class="bytt" data-act="hall" data-v="' + o + '">' + o + tt(' ser ledig ut samme dag', ' looks free the same day') + '</button>' : '') + (v.s === 'full' ? '<span>' + tt('Nærmeste datoer som ser ledige ut:', 'Closest dates that look free:') + '</span>' + near(S.day).map(function (k) { return '<button type="button" data-act="day" data-jump data-k="' + k + '">' + short(k) + '</button>'; }).join('') : '');
-  show('canWait', date && v.s === 'full'); if (v.s !== 'full') S.wait = false; $('#f-wait').checked = S.wait;
+  var busy = v.s === 'full' || v.s === 'held', o = busy && other(S.day);
+  $('[data-alts]').innerHTML = (o ? '<button type="button" class="bytt" data-act="hall" data-v="' + o + '">' + o + tt(' ser ledig ut samme dag', ' looks free the same day') + '</button>' : '') + (busy ? '<span>' + tt('Nærmeste datoer som ser ledige ut:', 'Closest dates that look free:') + '</span>' + near(S.day).map(function (k) { return '<button type="button" data-act="day" data-jump data-k="' + k + '">' + short(k) + '</button>'; }).join('') : '');
+  show('canWait', date && busy); if (!busy) S.wait = false; $('#f-wait').checked = S.wait;
   ['type', 'guests', 'pkg', 'visit'].forEach(chips);
   var p = picks(); show('picks', p.length > 0);
   $('[data-picks]').innerHTML = p.map(function (x) { return '<button type="button" data-act="drop" data-g="' + x[0] + '" data-v="' + x[1] + '" aria-pressed="true" aria-label="' + tt('Fjern ', 'Remove ') + x[2] + '">' + x[2] + '</button>'; }).join('');
@@ -351,7 +353,7 @@ $('#req').addEventListener('input', function (e) { if (e.target.id === 'f-wait')
 function all() { films(); guests(); render(); }
 applyLang(LANG); marks(); mode(); all();
 function dates() {
-  return fetch(DATES_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { AVAIL = j && j.halls && Array.isArray(j.halls['Royal Banquet']) ? j.halls : false; }).catch(function () { AVAIL = AVAIL || false; }).then(render);
+  return fetch(DATES_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { AVAIL = j && j.halls && Array.isArray(j.halls['Royal Banquet']) ? j.halls : false; HELD = j && j.reserved || {}; }).catch(function () { AVAIL = AVAIL || false; }).then(render);
 }
 dates(); D.addEventListener('visibilitychange', function () { if (!D.hidden) dates(); });   // fresh again when the visitor comes back to the page
 if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) $$('[data-dir]').forEach(function (a) { a.href = 'https://maps.apple.com/?daddr=' + encodeURIComponent('Økernveien 145, 0580 Oslo') + '&dirflg=d'; });

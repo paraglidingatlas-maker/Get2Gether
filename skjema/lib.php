@@ -30,10 +30,10 @@ function import_old(): void {
         file_put_contents($flag, date('c'));
     });
 }
-/** Closed dates per hall: confirmed bookings only. Dates, never names. */
-function closed_dates(): array {
+/** Dates per hall with one status: confirmed = closed for visitors, booked = reserved but still open. Dates, never names. */
+function hall_dates(string $status): array {
     $out = array_fill_keys(HALLS, []);
-    foreach (all_requests() as $r) if ($r['status'] === 'confirmed' && ($r['day'] ?? '') >= date('Y-m-d') && isset($out[$r['hall'] ?? ''])) $out[$r['hall']][] = $r['day'];
+    foreach (all_requests() as $r) if ($r['status'] === $status && ($r['day'] ?? '') >= date('Y-m-d') && isset($out[$r['hall'] ?? ''])) $out[$r['hall']][] = $r['day'];
     foreach ($out as &$d) { $d = array_values(array_unique($d)); sort($d); } return $out;
 }
 function token(string $id): string { return hash_hmac('sha256', $id, (string)(cfg()['secret'] ?? '')); }
