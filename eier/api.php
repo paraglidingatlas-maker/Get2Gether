@@ -43,6 +43,7 @@ if ($post && in_array($a, ['save', 'add', 'delete'], true)) {
         if (isset($b['hall'])) { if ($g('hall', 20) !== '' && !in_array($g('hall', 20), HALLS, true)) return [422, $say('Denne salen kan ikke bookes ennå.', 'This hall cannot be booked yet.')]; $r['hall'] = $g('hall', 20); unset($r['nohall']); }
         if (isset($b['day'])) { if ($g('day', 10) !== '' && !$isday($g('day', 10))) return [422, $say('Sjekk datoen.', 'Check the date.')]; $r['day'] = $g('day', 10); }
         if (isset($b['status']) && in_array($b['status'], $STATUS, true)) $r['status'] = $b['status'];
+        if ($a === 'add' && $isday($q = $g('asked', 10)) && $q < date('Y-m-d')) { $r['ts'] = (int)strtotime("$q 12:00"); $r['at'] = $q; }   // when the customer asked
         if ($a === 'add' && $r['name'] === '') return [422, $say('Skriv inn et navn.', 'Enter a name.')];
         if (in_array($r['status'], ['booked', 'confirmed'], true)) {
             if ($r['day'] === '' || !in_array($r['hall'], HALLS, true)) return [422, $say('Velg dato og sal først.', 'Choose a date and a hall first.')];
