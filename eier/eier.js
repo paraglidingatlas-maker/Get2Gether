@@ -52,12 +52,25 @@ function lists() {
 /* ---------- talking to the server ---------- */
 function api(a, body, q) {
   return fetch('api.php?a=' + a + (q || ''), body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Csrf': csrf }, body: JSON.stringify(body) } : { cache: 'no-store' })
-    .then(function (r) { if (r.status === 401) { location.reload(); throw 0; } return r.json(); })
-    .catch(function (x) { if (x === 0) throw 0; return { ok: false, say: T('Ingen kontakt med serveren. Prøv igjen.', 'No contact with the server. Try again.') }; });
+    .then(function (r) { if (r.status === 401) { location.reload(); throw 0; } return r.text(); })
+    .then(function (t) {
+      // Now and then the web host puts its own "One moment, please" page in front of the answer. It passes by itself, but only when opened as a page.
+      if (/One moment|being verified/i.test(t.slice(0, 20000))) return { ok: false, wall: true, say: T('Ikke lagret. Webhotellet vil sjekke nettleseren først. Se meldingen øverst.', 'Not saved. The web host wants to check the browser first. See the message at the top.') };
+      return JSON.parse(t);
+    })
+    .catch(function (x) { if (x === 0) throw 0; return { ok: false, say: T('Ingen kontakt med serveren. Prøv igjen.', 'No contact with the server. Try again.') }; })
+    .then(function (j) { if (j.wall) wall(!body); return j; });
+}
+/** Passes the host's check: by itself when nothing is being written, otherwise with a link, so that no text is lost. */
+function wall(may) {
+  var last = 0; try { last = +sessionStorage.getItem('sjekk') || 0; } catch (e) { last = Date.now(); }
+  if (may && !typed && !busy && Date.now() - last > 120000) { try { sessionStorage.setItem('sjekk', Date.now()); } catch (e) {} location.href = 'api.php?a=igjen' + location.hash; return; }
+  var o = $('#off'); if (o.dataset.w) return; o.hidden = false; o.dataset.w = '1';
+  o.innerHTML = T('Webhotellet vil sjekke nettleseren.', 'The web host wants to check the browser.') + ' <a href="api.php?a=igjen" target="_blank" rel="noopener">' + T('Trykk her', 'Tap here') + '</a>' + T(', vent til siden åpner seg, og kom tilbake hit. Det dere har skrevet, blir stående.', ', wait for the page to open, and come back here. What you have written stays.');
 }
 function load() {
   return api('data').then(function (j) {
-    var o = $('#off'); o.hidden = !!j.ok; o.textContent = T('Ingen kontakt med serveren akkurat nå. Siden prøver igjen av seg selv.', 'No contact with the server right now. The page tries again by itself.'); if (!j.ok) return;
+    if (j.wall) return; var o = $('#off'); delete o.dataset.w; o.hidden = !!j.ok; o.textContent = T('Ingen kontakt med serveren akkurat nå. Siden prøver igjen av seg selv.', 'No contact with the server right now. The page tries again by itself.'); if (!j.ok) return;
     var s = JSON.stringify([j.list, j.hits, j.today, Math.floor(j.now / 3600)]); now = j.now; if (s === sig) return; sig = s; L = j.list; hits = j.hits; today = j.today;
     if (!U.y) { U.y = D(today).getFullYear(); U.m = D(today).getMonth(); }
     var ids = {}; L.forEach(function (r) { ids[r.id] = 1; });
@@ -310,6 +323,6 @@ document.addEventListener('submit', function (ev) {
 app.innerHTML = '<header><img src="../assets/logo-champagne.png" width="132" height="43" alt="Get2Gether"><nav id="nav" aria-label="' + T('Meny', 'Menu') + '"></nav><button type="button" id="ny" data-a="ny" data-v="" class="gull"></button></header><p id="off" class="warn" role="status" hidden></p><main id="main"><p class="none">' + T('Henter …', 'Loading …') + '</p></main><div id="panel" role="dialog" aria-labelledby="ph" hidden></div><div id="toast" role="status"></div>';
 history.replaceState({ v: U.view }, '');
 load().then(function () { if (!sig) $('#main').innerHTML = '<p class="warn">' + T('Siden fikk ikke hentet bookingene. Den prøver igjen av seg selv.', 'The page could not load the bookings. It tries again by itself.') + '</p>'; unread(); if (U.view === 'epost') mail(); });
-setInterval(function () { if (!document.hidden && !busy) load(); }, 15000); setInterval(function () { if (!document.hidden) unread(); }, 60000);
+setInterval(function () { if (!document.hidden && !busy) load(); }, 30000); setInterval(function () { if (!document.hidden) unread(); }, 60000);
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { load(); unread(); } });
 })();

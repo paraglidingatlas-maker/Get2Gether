@@ -2,6 +2,7 @@
 // Data for the owner page. Every call needs the owner's login; every change also needs the page's own code (csrf).
 declare(strict_types=1);
 header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+if (($_GET['a'] ?? '') === 'igjen') { header('Cache-Control: no-store'); header('Location: ./', true, 302); exit; }   // where the page goes to pass the host's "One moment, please"
 require __DIR__ . '/felles.php';
 if (!$in) out(401, ['ok' => false]);
 $a = (string)($_GET['a'] ?? ''); $post = $_SERVER['REQUEST_METHOD'] === 'POST'; $b = [];
