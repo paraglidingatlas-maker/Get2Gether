@@ -8,7 +8,7 @@ function T(no, en) { return LANG === 'en' ? en : no; }
 function e(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
 var RB = 'Royal Banquet', CH = 'Celebration Hub', HALLS = [RB, CH];   // Lotus is added here when it opens
 var L = [], hits = {}, today = '', now = 0, sig = '', known = null, fresh = {};
-var U = { view: 'bookinger', hall: RB, y: 0, m: 0, day: '', open: {}, sure: '', add: null, edit: '', per: 'month', q: '', allUp: false, note: null };
+var U = { view: 'bookinger', hall: RB, y: 0, m: 0, day: '', open: {}, sure: '', add: null, edit: '', per: 'month', q: '', allUp: false, note: null, imp: null };
 var M = { box: 'INBOX', list: null, one: null, uid: 0, unread: 0, err: '', busy: false, draft: null };
 
 function ST(s) { return { 'new': T('Venter på svar', 'Waiting for answer'), answered: T('Besvart', 'Answered'), booked: T('Reservert', 'Reserved'), confirmed: T('Bekreftet', 'Confirmed'), closed: T('Avslått', 'Declined') }[s] || s; }
@@ -67,6 +67,9 @@ function card(r) {
     '<span class="tag' + (late ? ' late' : '') + '">' + (fresh[r.id] ? T('Ny', 'New') : s === 'new' ? T('Ventet ', 'Waited ') + ago(r.ts) : ST(s)) + '</span></button>';
   if (c) h += '<p class="warn">' + e(r.hall) + T(' er allerede bekreftet denne dagen', ' is already confirmed on this date') + (c.name ? ': ' + e(c.name) : '') + '.</p>';
   else if (!view && r.guests === 'Over 1 100' && s !== 'closed') h += '<p class="warn">' + T('Så mange gjester trenger begge salene. Legg også inn en booking i den andre salen.', 'This many guests need both halls. Add a booking in the other hall too.') + '</p>';
+  if (r.two && s !== 'closed') h += '<p class="warn">' + T('To bookinger på samme dato i den gamle kalenderen. Se notatet.', 'Two bookings on the same date in the old calendar. See the note.') + '</p>';
+  if (op && r.nohall) h += '<p class="tips">' + T('Den gamle nettsiden sa ikke hvilken sal. Velg riktig sal og lagre.', 'The old website did not say which hall. Choose the right one and save.') + '</p>';
+  if (op && r.guess) h += '<p class="tips">' + T('Kontaktinfoen er funnet et annet sted i den gamle listen. Sjekk at den stemmer.', 'The contact details were found elsewhere in the old list. Check that they are right.') + '</p>';
   if (U.sure === r.id) h += '<div class="sure"><p>' + T('Avlyse denne bookingen? Datoen blir ledig på nettsiden med en gang.', 'Cancel this booking? The date opens on the website at once.') + '</p>' + btn('cancel2', r.id, T('Ja, avlys', 'Yes, cancel it'), 'red') + btn('no', r.id, T('Nei', 'No'), 'line') + '</div>';
   else if (s === 'new' || s === 'answered' || s === 'booked') h += '<div class="acts">' + (view ? (s === 'new' ? btn('answered', r.id, T('Merk som besvart', 'Mark as answered'), 'go') : '') : c ? '' : btn('confirm', r.id, T('Bekreft', 'Confirm'), 'go')) + btn('decline', r.id, T('Avslå', 'Decline'), 'line') + (view || s === 'booked' || c ? '' : btn('reserve', r.id, T('Reserver', 'Reserve'), 'line')) + '</div>';
   if (op) {
@@ -80,7 +83,7 @@ function fields(r) {
   var id = r.id || 'x';
   return '<label class="w2">' + T('Navn', 'Name') + '<input name="name" id="n-' + e(id) + '" maxlength="100" value="' + e(r.name) + '"' + (r.id ? '' : ' required') + '></label><label>' + T('Sal', 'Hall') + '<select name="hall">' + opt(HALLS, r.hall, null, true) + '</select></label><label>' + T('Dato', 'Date') + '<input type="date" name="day" value="' + e(r.day) + '"></label>' +
     '<label>' + T('Telefon', 'Phone') + '<input name="phone" type="tel" maxlength="30" value="' + e(r.phone) + '"></label><label>' + T('E-post', 'Email') + '<input name="email" type="email" maxlength="150" value="' + e(r.email) + '"></label><label>' + T('Feiring', 'Celebration') + '<select name="type">' + opt(Object.keys(TY), r.type, type, true) + '</select></label><label>' + T('Gjester', 'Guests') + '<select name="guests">' + opt(GU, r.guests, null, true) + '</select></label>' +
-    '<label class="w4">' + T('Notat (bare for dere)', 'Note (only for you)') + '<textarea name="note" rows="2" maxlength="3000">' + e(r.note) + '</textarea></label>';
+    '<label class="w4">' + T('Notat (bare for dere)', 'Note (only for you)') + '<textarea name="note" rows="' + (String(r.note || '').length > 90 ? 6 : 2) + '" maxlength="6000">' + e(r.note) + '</textarea></label>';
 }
 
 /* ---------- the three views ---------- */
@@ -105,9 +108,32 @@ function calendar() {
   return h;
 }
 function addForm() { return '<form data-f="add" class="grid box" id="add"><h3 class="w4">' + T('Ny booking', 'New booking') + '</h3>' + fields(U.add) + '<label class="w2">' + T('Status', 'Status') + '<select name="status">' + opt(['confirmed', 'booked', 'new'], 'confirmed', ST) + '</select></label><div class="acts w4"><button class="go">' + T('Lagre', 'Save') + '</button><button type="button" class="line" data-a="addX">' + T('Avbryt', 'Cancel') + '</button></div></form>'; }
+/* the old bookings: fill in names and contact details from the Excel file */
+function old() {
+  var no = L.filter(function (r) { return r.src === 'old' && !r.name && r.day >= today && r.status !== 'closed'; }), mc = L.filter(function (r) { return r.name && r.status === 'confirmed' && r.day >= today && !r.phone && !r.email; }).sort(function (a, b) { return a.day < b.day ? -1 : 1; }), I = U.imp, h = '';
+  var ds = function (a) { return a.slice(0, 8).map(nice).map(e).join(', ') + (a.length > 8 ? T(' og ', ' and ') + (a.length - 8) + T(' til', ' more') : ''); };
+  if (I && I.r) {
+    var r = I.r, p = [[r.filled, T(' booking(er) får navn og kontaktinfo.', ' booking(s) get a name and contact details.')], [r.already, T(' er fylt inn fra før.', ' filled in already.')], [r.nocontact, T(' mangler fortsatt telefon og e-post.', ' still without phone or email.')]].filter(function (x) { return x[0]; }).map(function (x) { return '<li>' + x[0] + x[1] + '</li>'; }).join('');
+    if (r.made.length) p += '<li>' + T('Nye i Celebration Hub, som stenges på nettsiden: ', 'New in Celebration Hub, closed on the website: ') + ds(r.made) + '</li>';
+    if (r.double.length) p += '<li>' + T('To bookinger på samme dato, begge vises: ', 'Two bookings on the same date, both shown: ') + ds(r.double) + '</li>';
+    if (r.gone.length) p += '<li>' + T('Finnes ikke i kalenderen og legges ikke inn: ', 'Not in the calendar and not added: ') + ds(r.gone) + '</li>';
+    if (r.empty.length) p += '<li>' + T('Ikke funnet i filen: ', 'Not found in the file: ') + ds(r.empty) + '</li>';
+    return '<div class="box hent"><h3>' + T('Dette skjer', 'This will happen') + '</h3><ul>' + p + '</ul><div class="acts">' + (r.filled || r.made.length || r.double.length ? btn('impGo', '', T('Fyll inn', 'Fill in'), 'go') : '') + btn('impX', '', T('Avbryt', 'Cancel'), 'line') + '</div></div>';
+  }
+  if (no.length) h += '<div class="box hent"><h3>' + no.length + T(' gamle bookinger mangler detaljer', ' old bookings have no details') + '</h3><p>' + T('Velg Excel-filen «Get2Gether customers.xlsx», så fylles navn, telefon, e-post og notater inn. Dere ser resultatet før noe lagres.', 'Choose the Excel file “Get2Gether customers.xlsx” to fill in names, phone numbers, emails and notes. You see the result before anything is saved.') + '</p><label class="btn">' + (I && I.busy ? T('Leser …', 'Reading …') : T('Velg fil', 'Choose file')) + '<input type="file" class="vh" id="xl" accept=".xlsx"' + (I && I.busy ? ' disabled' : '') + '></label>' + (I && I.err ? '<p class="warn" role="alert">' + e(I.err) + '</p>' : '') + '</div>';
+  if (mc.length) h += '<details class="box hent"' + (U.mc ? ' open' : '') + '><summary data-a="mc">' + mc.length + T(mc.length === 1 ? ' booking mangler telefon og e-post' : ' bookinger mangler telefon og e-post', mc.length === 1 ? ' booking has no phone or email' : ' bookings have no phone or email') + '</summary><ul>' + mc.map(function (r) { return '<li><button class="txt" data-a="goto" data-v="' + r.day + '" data-id="' + e(r.id) + '" data-h="' + e(r.hall) + '">' + e(name(r)) + ', ' + nice(r.day) + '</button></li>'; }).join('') + '</ul></details>';
+  return h;
+}
+function imp(dry) { return api('import', { rows: U.imp.rows, dry: dry }); }
+document.addEventListener('change', function (ev) {
+  if (ev.target.id !== 'xl' || !ev.target.files[0]) return; var f = ev.target.files[0], first = L.filter(function (r) { return r.src === 'old'; }).map(function (r) { return r.day; }).sort()[0] || today; U.imp = { busy: true };
+  window.readOldBookings(f, first).then(function (rows) { if (!rows.length) throw new Error('sheet'); U.imp.rows = rows; return imp(true); }).then(function (j) { U.imp = j.ok ? { rows: U.imp.rows, r: j.r } : { err: j.say || T('Det gikk ikke. Prøv igjen.', 'That did not work. Try again.') }; }).catch(function (x) {
+    U.imp = { err: x.message === 'password' ? T('Filen har passord. Åpne den i Excel, lagre en kopi uten passord, og velg kopien.', 'The file has a password. Open it in Excel, save a copy without one, and choose the copy.') : T('Dette ser ikke ut som riktig fil. Velg «Get2Gether customers.xlsx».', 'This does not look like the right file. Choose “Get2Gether customers.xlsx”.') }; }).then(function () { draw(); });
+  draw();
+});
 function bookinger() {
   var w = L.filter(function (r) { return r.status === 'new'; }).sort(function (a, b) { return (fresh[b.id] || 0) - (fresh[a.id] || 0) || a.ts - b.ts; }), f = L.filter(function (r) { return r.status === 'answered' && (r.mode === 'visit' || !r.day || r.day >= today) || r.status === 'booked' && r.day >= today; });
-  return '<div class="to"><section><h2>' + T('Venter på svar', 'Waiting for an answer') + (w.length ? ' <span class="n">' + w.length + '</span>' : '') + '</h2>' + (w.length ? w.map(card).join('') : '<p class="none">' + T('Ingen venter. Nye forespørsler dukker opp her av seg selv.', 'Nobody is waiting. New requests appear here by themselves.') + '</p>') +
+  return old() + '<div class="to"><section><h2>' + T('Venter på svar', 'Waiting for an answer') + (w.length ? ' <span class="n">' + w.length + '</span>' : '') + '</h2>' + (w.length ? w.map(card).join('') : '<p class="none">' + T('Ingen venter. Nye forespørsler dukker opp her av seg selv.', 'Nobody is waiting. New requests appear here by themselves.') + '</p>') +
     (f.length ? '<h2 class="sub">' + T('Under arbeid', 'In progress') + '</h2>' + f.map(card).join('') : '') + '</section><section id="kal"><h2>' + T('Kalender', 'Calendar') + '</h2>' + calendar() + '</section></div>';
 }
 function epost() {
@@ -164,7 +190,9 @@ document.addEventListener('click', function (ev) {
   else if (a === 'hall') { U.hall = v; U.day = ''; U.add = null; U.allUp = false; }
   else if (a === 'prev' || a === 'next') { var d = new Date(U.y, U.m + (a === 'next' ? 1 : -1), 1); U.y = d.getFullYear(); U.m = d.getMonth(); U.day = ''; U.add = null; }
   else if (a === 'day') { U.day = U.day === v ? '' : v; U.add = null; draw(); if (U.day) show('dag'); return; }
-  else if (a === 'goto') { U.y = D(v).getFullYear(); U.m = D(v).getMonth(); U.day = v; U.open[r.id] = true; draw(); show('kal'); return; }
+  else if (a === 'impX') U.imp = null; else if (a === 'mc') { U.mc = !b.parentNode.open; return; }
+  else if (a === 'impGo') { b.disabled = true; imp(false).then(function (j) { U.imp = null; toast(j.ok ? T('Ferdig. Detaljene er fylt inn.', 'Done. The details are filled in.') : j.say, null, !j.ok); sig = ''; load().then(function () { draw(); }); }); return; }
+  else if (a === 'goto') { if (b.dataset.h) U.hall = b.dataset.h; U.y = D(v).getFullYear(); U.m = D(v).getMonth(); U.day = v; U.open[r.id] = true; draw(); show('kal'); return; }
   else if (a === 'allUp') U.allUp = !U.allUp;
   else if (a === 'add') { U.add = { hall: U.hall, day: U.day, name: '', phone: '', email: '', type: '', guests: '', note: '' }; draw(); show('add'); $('#n-x').focus({ preventScroll: true }); return; }
   else if (a === 'addX') U.add = null;

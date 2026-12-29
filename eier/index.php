@@ -41,7 +41,7 @@ if ($in && $post) {
     go();
 }
 ?><!DOCTYPE html><html lang="<?= $en ? 'en' : 'nb' ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= tt('Eierside', 'Owner page') ?> – Get2Gether</title>
-<meta name="theme-color" content="#0E0B0A"><link rel="icon" href="ikon-180.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="eier.css?v=5"></head><body>
+<meta name="theme-color" content="#0E0B0A"><link rel="icon" href="ikon-180.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="eier.css?v=6"></head><body>
 <?php $langs = '<nav class="lang" aria-label="Språk / Language"><a href="?lang=nb' . ($setup ? '&amp;start=' . e($_REQUEST['start']) : '') . '"' . ($en ? '' : ' aria-current="true"') . '>NO</a><a href="?lang=en' . ($setup ? '&amp;start=' . e($_REQUEST['start']) : '') . '"' . ($en ? ' aria-current="true"' : '') . '>EN</a></nav>';
 if (!$in || $reset): $choose = $setup || $reset; ?>
 <main class="door"><?= $langs ?><img src="../assets/logo-champagne.png" width="220" height="72" alt="Get2Gether">
@@ -55,4 +55,4 @@ if ($choose || $acc): ?><form method="post" action="./"><?= $csrf ?><input type=
 <?php exit; endif;
 $_SESSION['seen'] = time(); ?>
 <div id="app" data-csrf="<?= $_SESSION['csrf'] ?>" data-lang="<?= $en ? 'en' : 'nb' ?>"><p class="load"><?= tt('Henter …', 'Loading …') ?></p></div>
-<noscript><p class="err">Slå på JavaScript / Turn on JavaScript</p></noscript><script src="eier.js?v=1"></script></body></html>
+<noscript><p class="err">Slå på JavaScript / Turn on JavaScript</p></noscript><script src="excel.js?v=1"></script><script src="eier.js?v=2"></script></body></html>
