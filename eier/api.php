@@ -55,51 +55,6 @@ if ($post && in_array($a, ['save', 'add', 'delete'], true)) {
     out($code, $res);
 }
 
-// ---- details for the bookings that came from the old website with only a date. Rows come from excel.js. dry = only say what would happen.
-if ($post && $a === 'import') {
-    $rows = is_array($b['rows'] ?? null) ? array_slice($b['rows'], 0, 400) : []; $dry = ($b['dry'] ?? true) !== false;
-    [$code, $res] = locked(function () use ($rows, $dry, $isday): array {
-        $t = fn($x, int $m): string => line(is_string($x) ? $x : '', $m); $old = []; foreach (all_requests() as $r) if (($r['src'] ?? '') === 'old') $old[$r['id']] = $r;
-        $R = ['filled' => 0, 'already' => 0, 'made' => [], 'double' => [], 'gone' => [], 'nocontact' => 0]; $used = []; $jobs = []; $touch = [];
-        foreach ($rows as $x) {
-            if (!is_array($x) || !$isday($d = $t($x['day'] ?? '', 10))) continue;
-            $m = $t($x['email'] ?? '', 150); $n = ['day' => $d, 'no' => $t($x['no'] ?? '', 10), 'name' => $t($x['name'] ?? '', 100), 'phone' => $t($x['phone'] ?? '', 30), 'email' => filter_var($m, FILTER_VALIDATE_EMAIL) ? $m : '', 'guess' => ($x['guess'] ?? false) === true, 'maybe' => $t($x['maybe'] ?? '', 400),
-                'note' => trim(mb_substr(preg_replace('/[^\P{C}\n\t]+/u', '', is_string($x['note'] ?? null) ? $x['note'] : '') ?? '', 0, 2000))];
-            $hs = array_values(array_intersect(HALLS, is_array($x['halls'] ?? null) ? $x['halls'] : [])); $n['stated'] = (bool)$hs; if ($n['name'] === '' && $n['phone'] === '' && $n['email'] === '') continue;
-            foreach ($hs ?: [HALLS[0]] as $h) $jobs[] = $n + ['hall' => $h];
-        }
-        $fill = function (string $id, array $n) use (&$old, &$touch): void {
-            $r = $old[$id]; foreach (['name', 'phone', 'email'] as $k) if (($r[$k] ?? '') === '') $r[$k] = $n[$k];
-            $note = trim($n['note'] . ($n['maybe'] !== '' ? "\nKanskje samme person / maybe the same person: {$n['maybe']}" : '')); if ($note !== '' && !str_contains($r['note'] ?? '', $note)) $r['note'] = trim(($r['note'] ?? '') . "\n" . $note);
-            if ($n['guess']) $r['guess'] = true; if (!$n['stated']) $r['nohall'] = true; $r['old_no'][] = $n['no']; $old[$id] = $r; $touch[$id] = 1;
-        };
-        $left = []; $was = $old; $same = array_count_values(array_map(fn($n) => $n['day'] . '/' . $n['no'], $jobs));
-        foreach ($jobs as $n) {   // first the booking with the same date and hall
-            foreach ($was as $id => $r) if ($n['no'] !== '' && $r['day'] === $n['day'] && in_array($n['no'], $r['old_no'] ?? [], true) && ($r['hall'] === $n['hall'] || $same[$n['day'] . '/' . $n['no']] === 1)) { $R['already']++; $used[$id] = 1; continue 2; }
-            foreach ($old as $id => $r) if (!isset($used[$id]) && $r['day'] === $n['day'] && $r['hall'] === $n['hall'] && $r['name'] === '') { $used[$id] = 1; $fill($id, $n); $R['filled']++; continue 2; }
-            $left[] = $n;
-        }
-        foreach ($left as $n) {
-            foreach ($old as $id => $r) if (!isset($used[$id]) && $r['day'] === $n['day'] && $r['name'] === '') { $used[$id] = 1; $fill($id, $n); $R['filled']++; continue 2; }   // the owners have moved it to the other hall
-            if ($n['hall'] === HALLS[1] && $n['day'] >= date('Y-m-d') && !array_filter(all_requests(), fn($r) => $r['day'] === $n['day'] && $r['hall'] === HALLS[1] && $r['status'] === 'confirmed')) {   // the old public calendar left these out, because the big hall was free
-                $id = date('Ymd') . '-' . substr(md5("old {$n['day']} {$n['hall']} {$n['no']}"), 0, 12);
-                $old[$id] = ['id' => $id, 'at' => date('Y-m-d H:i'), 'ts' => time(), 'status' => 'confirmed', 'reminded' => true, 'lang' => 'nb', 'mode' => 'date', 'src' => 'old', 'day' => $n['day'], 'wait' => false, 'type' => '', 'guests' => '', 'hall' => $n['hall'], 'pkg' => '', 'scene' => '', 'det' => [], 'visit' => [], 'name' => '', 'phone' => '', 'email' => '', 'msg' => '', 'note' => '', 'text' => 'Fra den gamle nettsiden'];
-                $used[$id] = 1; $fill($id, $n); $R['made'][] = $n['day']; continue;
-            }
-            foreach ($old as $id => $r) if ($r['day'] === $n['day'] && isset($used[$id])) {   // two bookings on one date: nothing is lost, both are shown
-                $r['note'] = trim(($r['note'] ?? '') . "\nOBS: to bookinger denne datoen / two bookings on this date. Nr. 2: " . implode(', ', array_filter([$n['name'], $n['phone'], $n['email'], $n['maybe']])) . ($n['note'] !== '' ? "\n" . $n['note'] : '')); $r['old_no'][] = $n['no']; $r['two'] = true;
-                $old[$id] = $r; $touch[$id] = 1; $R['double'][] = $n['day']; continue 2;
-            }
-            $R['gone'][] = $n['day'];
-        }
-        foreach ($old as $r) if ($r['day'] >= date('Y-m-d') && $r['status'] === 'confirmed' && $r['name'] !== '' && $r['phone'] === '' && $r['email'] === '') $R['nocontact']++;
-        $R['empty'] = array_values(array_map(fn($r) => $r['day'], array_filter($old, fn($r) => $r['day'] >= date('Y-m-d') && $r['name'] === '' && $r['status'] !== 'closed'))); sort($R['empty']);
-        if (!$dry) foreach (array_keys($touch) as $id) { $old[$id]['note'] = mb_substr($old[$id]['note'], 0, 6000); if (!save($old[$id])) return [500, ['ok' => false, 'say' => tt('Noe ble ikke lagret. Prøv igjen, ingenting blir lagt inn to ganger.', 'Something was not saved. Try again, nothing is added twice.')]]; }
-        return [200, ['ok' => true, 'r' => $R]];
-    });
-    out($code, $res);
-}
-
 // ---- e-mail: one login for everything, so the mailbox password is never asked for
 $box = ($_GET['box'] ?? $b['box'] ?? '') === 'Sent' ? 'Sent' : 'INBOX';
 if (in_array($a, ['mail', 'unread', 'read', 'file', 'send'], true)) try {

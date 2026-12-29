@@ -41,7 +41,7 @@ if ($in && $post) {
     go();
 }
 ?><!DOCTYPE html><html lang="<?= $en ? 'en' : 'nb' ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= tt('Eierside', 'Owner page') ?> – Get2Gether</title>
-<meta name="theme-color" content="#0E0B0A"><link rel="icon" href="ikon-180.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="eier.css?v=6"></head><body>
+<meta name="theme-color" content="#0E0B0A"><link rel="icon" href="ikon-180.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="eier.css?v=7"></head><body>
 <?php $langs = '<nav class="lang" aria-label="Språk / Language"><a href="?lang=nb' . ($setup ? '&amp;start=' . e($_REQUEST['start']) : '') . '"' . ($en ? '' : ' aria-current="true"') . '>NO</a><a href="?lang=en' . ($setup ? '&amp;start=' . e($_REQUEST['start']) : '') . '"' . ($en ? ' aria-current="true"' : '') . '>EN</a></nav>';
 if (!$in || $reset): $choose = $setup || $reset; ?>
 <main class="door"><?= $langs ?><img src="../assets/logo-champagne.png" width="220" height="72" alt="Get2Gether">
@@ -54,5 +54,5 @@ if ($choose || $acc): ?><form method="post" action="./"><?= $csrf ?><input type=
 <button><?= $choose ? tt('Lagre og logg inn', 'Save and log in') : tt('Logg inn', 'Log in') ?></button></form><?php endif; if ($sent): echo '<p class="good" role="status">' . tt('Vi har sendt en lenke til booking@get2gether.no. Den gjelder i 30 minutter.', 'We have sent a link to booking@get2gether.no. It is valid for 30 minutes.') . '</p>'; elseif ($acc && !$choose): ?><form method="post" action="./"><?= $csrf ?><input type="hidden" name="a" value="forgot"><button class="plain"><?= tt('Glemt passord?', 'Forgot password?') ?></button></form><?php endif; ?></main></body></html>
 <?php exit; endif;
 $_SESSION['seen'] = time(); ?>
-<div id="app" data-csrf="<?= $_SESSION['csrf'] ?>" data-lang="<?= $en ? 'en' : 'nb' ?>"><p class="load"><?= tt('Henter …', 'Loading …') ?></p></div>
-<noscript><p class="err">Slå på JavaScript / Turn on JavaScript</p></noscript><script src="excel.js?v=1"></script><script src="eier.js?v=4"></script></body></html>
+<div id="app" data-csrf="<?= $_SESSION['csrf'] ?>" data-lang="<?= $en ? 'en' : 'nb' ?>"><p class="none"><?= tt('Henter …', 'Loading …') ?></p></div>
+<noscript><p class="err">Slå på JavaScript / Turn on JavaScript</p></noscript><script src="eier.js?v=5"></script></body></html>

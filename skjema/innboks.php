@@ -29,7 +29,21 @@ final class Innboks {
             $out[] = [$row, $lit]; $row = ''; $lit = [];
         }
     }
-    private function open(string $box): int { $n = 0; foreach ($this->cmd('SELECT "' . ($box === 'Sent' ? 'Sent' : 'INBOX') . '"') as [$l]) if (preg_match('/^\* (\d+) EXISTS/', $l, $m)) $n = (int)$m[1]; return $n; }
+    /** The real name of the Sent folder: some servers call it Sent, others INBOX.Sent. '' = there is none yet. */
+    private function sent(bool $make = false): string {
+        $by = '';
+        foreach ($this->cmd('LIST "" "*"') as [$l, $lit]) {
+            if (!preg_match('/^\* LIST \(([^)]*)\) (?:"[^"]*"|NIL) (.+?)\r\n/s', $l, $m) || stripos($m[1], '\\Noselect') !== false) continue;
+            $n = $lit[0] ?? ($m[2][0] === '"' ? stripslashes(substr($m[2], 1, -1)) : $m[2]);
+            if (stripos($m[1], '\\Sent') !== false) return $n;
+            if ($by === '' && preg_match('/(^|[.\/])Sent( Items| Messages)?$/i', $n)) $by = $n;
+        }
+        if ($by !== '' || !$make) return $by;
+        $pre = ''; try { foreach ($this->cmd('NAMESPACE') as [$l]) if (preg_match('/^\* NAMESPACE \(\("([^"]*)"/', $l, $m)) $pre = $m[1]; } catch (RuntimeException) {}
+        $this->cmd('CREATE ' . self::q($pre . 'Sent')); return $pre . 'Sent';
+    }
+    private static function q(string $x): string { return '"' . addcslashes($x, '"\\') . '"'; }
+    private function open(string $box): int { $f = $box === 'Sent' ? $this->sent() : 'INBOX'; if ($f === '') return 0; $n = 0; foreach ($this->cmd('SELECT ' . self::q($f)) as [$l]) if (preg_match('/^\* (\d+) EXISTS/', $l, $m)) $n = (int)$m[1]; return $n; }
     public function list(string $box, int $max = 50): array {
         $n = $this->open($box); if (!$n) return []; $out = [];
         foreach ($this->cmd('FETCH ' . max(1, $n - $max + 1) . ':' . $n . ' (UID FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM TO REPLY-TO SUBJECT)])') as [$l, $lit]) {
@@ -48,8 +62,8 @@ final class Innboks {
             'text' => mb_substr(trim($p['plain'] !== '' ? $p['plain'] : self::plain($p['html'])), 0, 60000), 'files' => array_map(fn($f) => ['name' => $f[0], 'size' => strlen($f[1])], $p['files'])];
     }
     public function file(string $box, int $uid, int $i): ?array { $m = $this->raw($box, $uid); if ($m === null) return null; [$h, $b] = self::split($m); $p = ['plain' => '', 'html' => '', 'files' => []]; self::walk($h, $b, $p); return $p['files'][$i] ?? null; }
-    public function keep(string $raw): void { $this->cmd('APPEND "Sent" (\\Seen) {' . strlen($raw) . '}', $raw); }   // a copy of what was sent
-    private function raw(string $box, int $uid): ?string { $this->open($box); foreach ($this->cmd("UID FETCH $uid (BODY.PEEK[]<0.26000000>)") as [, $lit]) if ($lit) return $lit[0]; return null; }
+    public function keep(string $raw): void { $this->cmd('APPEND ' . self::q($this->sent(true)) . ' (\\Seen) {' . strlen($raw) . '}', $raw); }   // a copy of what was sent
+    private function raw(string $box, int $uid): ?string { if (!$this->open($box)) return null; foreach ($this->cmd("UID FETCH $uid (BODY.PEEK[]<0.26000000>)") as [, $lit]) if ($lit) return $lit[0]; return null; }
 
     // ---- taking a message apart
     private static function split(string $m): array { $p = preg_split('/\r?\n\r?\n/', $m, 2); return [self::heads($p[0]), $p[1] ?? '']; }
