@@ -55,4 +55,4 @@ if ($choose || $acc): ?><form method="post" action="./"><?= $csrf ?><input type=
 <?php exit; endif;
 $_SESSION['seen'] = time(); ?>
 <div id="app" data-csrf="<?= $_SESSION['csrf'] ?>" data-lang="<?= $en ? 'en' : 'nb' ?>"><p class="load"><?= tt('Henter …', 'Loading …') ?></p></div>
-<noscript><p class="err">Slå på JavaScript / Turn on JavaScript</p></noscript><script src="excel.js?v=1"></script><script src="eier.js?v=3"></script></body></html>
+<noscript><p class="err">Slå på JavaScript / Turn on JavaScript</p></noscript><script src="excel.js?v=1"></script><script src="eier.js?v=4"></script></body></html>
